@@ -1,0 +1,64 @@
+{
+  "ran_at": "2026-11-17T05:59:47.971Z",
+  "database": "gtapex_loadtest",
+  "results": [
+    {
+      "name": "Quiz attempt submitted 30 times at once is graded once",
+      "pass": false,
+      "clients": 30,
+      "succeeded": 10,
+      "errors": {
+        "This attempt was already submitted": 20
+      },
+      "answer_rows_saved": 100,
+      "expected_answer_rows": 10
+    },
+    {
+      "name": "Lesson marked complete 50 times at once",
+      "pass": true,
+      "clients": 50,
+      "succeeded": 50,
+      "errors": {},
+      "progress_rows": 1
+    },
+    {
+      "name": "Free course enrolled 30 times at once",
+      "pass": false,
+      "clients": 30,
+      "succeeded": 8,
+      "errors": {
+        "duplicate key value violates unique constraint \"uq_enrollment_user_course\"": 5,
+        "You are already enrolled in this course": 17
+      },
+      "enrollments": 1,
+      "notifications": 1,
+      "all_errors_friendly": false
+    },
+    {
+      "name": "Same payment confirmed 30 times at once (duplicate webhooks)",
+      "pass": true,
+      "clients": 30,
+      "succeeded": 30,
+      "errors": {},
+      "enrollments": 1,
+      "student_notifications": 1,
+      "admin_notifications": 1
+    },
+    {
+      "name": "Certificate requested 30 times at once",
+      "pass": false,
+      "clients": 30,
+      "succeeded": 29,
+      "errors": {
+        "duplicate key value violates unique constraint \"uq_certificate_user_course\"": 1
+      },
+      "certificates": 1
+    },
+    {
+      "name": "40 students submit the same quiz at once, each graded on their own",
+      "pass": true,
+      "succeeded": 40,
+      "new_attempts": 40
+    }
+  ]
+}

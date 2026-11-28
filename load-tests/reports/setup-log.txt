@@ -1,0 +1,15 @@
+ok  tests\supabase-local\00_supabase_stub.sql  171 ms
+ok  supabase\migrations\20261030000001_schema.sql  230 ms
+ok  supabase\migrations\20261030000002_security.sql  220 ms
+ok  supabase\migrations\20261030000003_student_api.sql  90 ms
+ok  supabase\migrations\20261030000004_admin_api.sql  246 ms
+ok  supabase\migrations\20261030000005_storage_and_grants.sql  213 ms
+ok  supabase\migrations\20261102000006_offline_price.sql  76 ms
+ok  supabase\migrations\20261104000007_course_length_offline_only.sql  84 ms
+ok  supabase\migrations\20261104000008_offline_checkout.sql  88 ms
+ok  supabase\migrations\20261104000009_buyer_type.sql  77 ms
+ok  supabase\migrations\20261104000010_chat_enquiries.sql  70 ms
+ok  supabase\migrations\20261104000011_hardening.sql  101 ms
+ok  supabase\migrations\20261105000012_profile_after_verification.sql  88 ms
+ok  load-tests\db\loadtest-data.sql  14719 ms
+    2001|10|256|5900|31845|40000|30000|3900

@@ -14,3 +14,6 @@ __pycache__/
 backups/
 *.zip
 *.dump
+
+# Load-test raw logs (large, regenerated on every run)
+load-tests/reports/raw/

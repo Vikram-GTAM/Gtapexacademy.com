@@ -1,0 +1,220 @@
+[ok ] tests\supabase-local\00_supabase_stub.sql
+[ok ] supabase\migrations\20261030000001_schema.sql
+   psql:C:/Users/karth/Downloads/lms/lms/supabase/migrations/20261030000001_schema.sql:5: NOTICE:  extension "pgcrypto" already exists, skipping
+[ok ] supabase\migrations\20261030000002_security.sql
+[ok ] supabase\migrations\20261030000003_student_api.sql
+[ok ] supabase\migrations\20261030000004_admin_api.sql
+[ok ] supabase\migrations\20261030000005_storage_and_grants.sql
+[ok ] supabase\migrations\20261102000006_offline_price.sql
+[ok ] supabase\migrations\20261104000007_course_length_offline_only.sql
+[ok ] supabase\migrations\20261104000008_offline_checkout.sql
+[ok ] supabase\migrations\20261104000009_buyer_type.sql
+[ok ] supabase\migrations\20261104000010_chat_enquiries.sql
+[ok ] supabase\migrations\20261104000011_hardening.sql
+[ok ] supabase\migrations\20261105000012_profile_after_verification.sql
+   psql:C:/Users/karth/Downloads/lms/lms/supabase/migrations/20261105000012_profile_after_verification.sql:18: NOTICE:  trigger "on_auth_user_verified" for relation "auth.users" does not exist, skipping
+[ok ] tests\supabase-local\test_api.sql
+   {"message": "Lesson deleted"}
+   {"message": "Module deleted"}
+   
+   {"message": "Modules reordered"}
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   {"message": "Thanks! Our team will contact you shortly to confirm your free demo."}
+   {"message": "Thanks for reaching out! We'll get back to you within one working day."}
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   {"message": "Enrolled successfully"}
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   {"message": "All notifications marked as read"}
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   {"message": "Account disabled"}
+   
+   
+   
+   
+   
+   
+   
+   API tests passed
+[ok ] tests\supabase-local\test_krish.sql
+   {"message": "Thanks! Our team will reach out within one working day."}
+   {"message": "Thanks! Our team will reach out within one working day."}
+   {"message": "Thanks! Our team will reach out within one working day."}
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   {"message": "Thanks! Our team will reach out within one working day."}
+[ok ] tests\supabase-local\test_programmes.sql
+   {"id": "bbcccf63-7830-4e39-82e2-7fc5c14fba4b", "slug": "classroom-programme", "price": 59999, "title": "Classroom Programme", "modules": [], "category": "General", "features": [], "difficulty": "beginner", "description": "", "is_published": true, "lesson_count": 0, "offline_only": true, "offline_price": 59999, "thumbnail_url": null, "enrolled_count": 0, "duration_months": 8, "duration_seconds": 0, "short_description": ""}
+   
+   {"id": "bbcccf63-7830-4e39-82e2-7fc5c14fba4b", "slug": "classroom-programme", "price": 60000, "title": "Classroom Programme", "modules": [], "category": "General", "features": [], "difficulty": "beginner", "description": "", "is_published": true, "lesson_count": 0, "offline_only": true, "offline_price": 60000, "thumbnail_url": null, "enrolled_count": 0, "duration_months": 8, "duration_seconds": 0, "short_description": ""}
+   
+   
+   {"id": "6da97fd0-4684-49ae-a338-2adef1467bc6", "slug": "no-length", "price": 500, "title": "No Length", "modules": [], "category": "General", "features": [], "difficulty": "beginner", "description": "", "is_published": true, "lesson_count": 0, "offline_only": false, "offline_price": 40000, "thumbnail_url": null, "enrolled_count": 0, "duration_months": null, "duration_seconds": 0, "short_description": ""}
+   
+   {"id": "6da97fd0-4684-49ae-a338-2adef1467bc6", "slug": "no-length", "price": 40000, "title": "No Length", "modules": [], "category": "General", "features": [], "difficulty": "beginner", "description": "", "is_published": true, "lesson_count": 0, "offline_only": true, "offline_price": 40000, "thumbnail_url": null, "enrolled_count": 0, "duration_months": null, "duration_seconds": 0, "short_description": ""}
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   {"status": "paid", "course_id": "bbcccf63-7830-4e39-82e2-7fc5c14fba4b"}
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   Programme tests passed
+[ok ] tests\supabase-local\test_security.sql
+   {"x-forwarded-for": "203.0.113.5, 10.0.0.1"}
+   
+   
+   
+   
+   
+   
+   {"x-forwarded-for": "203.0.113.5", "cf-connecting-ip": "198.51.100.9"}
+   {"message": "Thanks! Our team will contact you shortly to confirm your free demo."}
+   
+   
+   {"x-forwarded-for": "203.0.113.5"}
+   {"message": "Thanks! Our team will contact you shortly to confirm your free demo."}
+   
+   
+   psql:C:/Users/karth/Downloads/lms/lms/tests/supabase-local/test_security.sql:64: NOTICE:  student refused by all 46 admin functions
+[ok ] tests\supabase-local\test_verified_only.sql
+All migrations and tests passed.
+suite rc 0

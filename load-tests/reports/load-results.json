@@ -1,0 +1,2457 @@
+{
+  "started_at": "2026-11-17T06:06:10.790Z",
+  "database": "gtapex_loadtest",
+  "pool": 15,
+  "think_seconds_avg": 5,
+  "mix": {
+    "public_home": 5,
+    "public_course": 3,
+    "admin": 2,
+    "session": 15,
+    "dashboard": 10,
+    "my_courses": 5,
+    "bell": 5,
+    "learn": 15,
+    "course_signed_in": 5,
+    "live": 5,
+    "my_quizzes": 5,
+    "quiz_untimed": 5,
+    "quiz_timed": 5,
+    "complete": 7,
+    "uncomplete": 3,
+    "payment": 5
+  },
+  "quick": false,
+  "machine": {
+    "cores": 16,
+    "note": "Database, load generator and monitors all on this one computer."
+  },
+  "data": "{\"profiles\" : 2001, \"courses\" : 10, \"lessons\" : 256, \"enrollments\" : 5900, \"lesson_progress\" : 31845, \"quiz_answers\" : 40000, \"notifications\" : 30000, \"payments\" : 3900}",
+  "finished_at": "2026-11-17T06:46:57.372Z",
+  "results": [
+    {
+      "stage": "1-smoke",
+      "virtual_users": 5,
+      "pool": 15,
+      "seconds": 120,
+      "elapsed_s": 120,
+      "page_views": 116,
+      "page_views_per_s": 1,
+      "rpc_calls_per_s": 3,
+      "failed": 0,
+      "aborted_clients": 0,
+      "failed_rate_pct": 0,
+      "late_or_failed_in_log": 0,
+      "latency_ms_all": {
+        "count": 116,
+        "avg": 52.4,
+        "p50": 28.5,
+        "p90": 147.8,
+        "p95": 175.1,
+        "p99": 257.9,
+        "max": 284.7
+      },
+      "latency_ms_by_action": {
+        "public_home": {
+          "count": 4,
+          "avg": 29.9,
+          "p50": 30.6,
+          "p90": 50.6,
+          "p95": 50.6,
+          "p99": 50.6,
+          "max": 50.6
+        },
+        "public_course": {
+          "count": 6,
+          "avg": 23.4,
+          "p50": 19.8,
+          "p90": 54.3,
+          "p95": 54.3,
+          "p99": 54.3,
+          "max": 54.3
+        },
+        "admin": {
+          "count": 5,
+          "avg": 232.4,
+          "p50": 240.8,
+          "p90": 284.7,
+          "p95": 284.7,
+          "p99": 284.7,
+          "max": 284.7
+        },
+        "session": {
+          "count": 18,
+          "avg": 55.6,
+          "p50": 32.3,
+          "p90": 147.8,
+          "p95": 175.1,
+          "p99": 175.1,
+          "max": 175.1
+        },
+        "dashboard": {
+          "count": 13,
+          "avg": 46.6,
+          "p50": 25.4,
+          "p90": 113.4,
+          "p95": 151.4,
+          "p99": 151.4,
+          "max": 151.4
+        },
+        "my_courses": {
+          "count": 4,
+          "avg": 23,
+          "p50": 23.3,
+          "p90": 31.9,
+          "p95": 31.9,
+          "p99": 31.9,
+          "max": 31.9
+        },
+        "bell": {
+          "count": 5,
+          "avg": 30.6,
+          "p50": 23.4,
+          "p90": 57.6,
+          "p95": 57.6,
+          "p99": 57.6,
+          "max": 57.6
+        },
+        "learn": {
+          "count": 21,
+          "avg": 58,
+          "p50": 29.8,
+          "p90": 155.6,
+          "p95": 157.4,
+          "p99": 184.2,
+          "max": 184.2
+        },
+        "course_signed_in": {
+          "count": 7,
+          "avg": 12.7,
+          "p50": 13.1,
+          "p90": 19.2,
+          "p95": 19.2,
+          "p99": 19.2,
+          "max": 19.2
+        },
+        "live": {
+          "count": 3,
+          "avg": 24.7,
+          "p50": 11.7,
+          "p90": 55.3,
+          "p95": 55.3,
+          "p99": 55.3,
+          "max": 55.3
+        },
+        "my_quizzes": {
+          "count": 4,
+          "avg": 21.9,
+          "p50": 25.3,
+          "p90": 25.5,
+          "p95": 25.5,
+          "p99": 25.5,
+          "max": 25.5
+        },
+        "quiz_untimed": {
+          "count": 6,
+          "avg": 77.5,
+          "p50": 61.7,
+          "p90": 135.8,
+          "p95": 135.8,
+          "p99": 135.8,
+          "max": 135.8
+        },
+        "quiz_timed": {
+          "count": 5,
+          "avg": 79,
+          "p50": 98.5,
+          "p90": 102.8,
+          "p95": 102.8,
+          "p99": 102.8,
+          "max": 102.8
+        },
+        "complete": {
+          "count": 8,
+          "avg": 20,
+          "p50": 13.1,
+          "p90": 70.4,
+          "p95": 70.4,
+          "p99": 70.4,
+          "max": 70.4
+        },
+        "uncomplete": {
+          "count": 4,
+          "avg": 14.4,
+          "p50": 12.4,
+          "p90": 27.9,
+          "p95": 27.9,
+          "p99": 27.9,
+          "max": 27.9
+        },
+        "payment": {
+          "count": 3,
+          "avg": 83.9,
+          "p50": 63.2,
+          "p90": 146.7,
+          "p95": 146.7,
+          "p99": 146.7,
+          "max": 146.7
+        }
+      },
+      "writes": {
+        "new_quiz_attempts": 11,
+        "expected_quiz_attempts": 11,
+        "new_submitted": 11,
+        "new_answer_rows": 110,
+        "expected_answer_rows": 110,
+        "new_payments": 3,
+        "expected_payments": 3,
+        "all_writes_saved": true
+      },
+      "database": {
+        "commits": 363,
+        "rollbacks": 1,
+        "deadlocks": 0,
+        "cache_hit_pct": 99.99,
+        "temp_mb": 0,
+        "samples": 0,
+        "max_active_queries": 0,
+        "max_waiting_on_locks": 0,
+        "lock_wait_samples": 0
+      },
+      "machine": {
+        "samples": 58,
+        "machine_cpu_avg_pct": 93,
+        "machine_cpu_max_pct": 100,
+        "free_ram_min_mb": 1014,
+        "postgres_cpu_avg_pct_of_machine": 0,
+        "postgres_cpu_max_pct_of_machine": 2,
+        "postgres_ram_start_mb": 48,
+        "postgres_ram_end_mb": 42,
+        "postgres_ram_max_mb": 87,
+        "load_generator_cpu_avg_pct_of_machine": 0
+      }
+    },
+    {
+      "stage": "2-initial",
+      "virtual_users": 25,
+      "pool": 15,
+      "seconds": 180,
+      "elapsed_s": 180,
+      "page_views": 886,
+      "page_views_per_s": 4.9,
+      "rpc_calls_per_s": 10,
+      "failed": 0,
+      "aborted_clients": 0,
+      "failed_rate_pct": 0,
+      "late_or_failed_in_log": 0,
+      "latency_ms_all": {
+        "count": 886,
+        "avg": 27.9,
+        "p50": 17.1,
+        "p90": 34,
+        "p95": 73.7,
+        "p99": 285.9,
+        "max": 828.9
+      },
+      "latency_ms_by_action": {
+        "public_home": {
+          "count": 46,
+          "avg": 22.5,
+          "p50": 22.9,
+          "p90": 31.3,
+          "p95": 34.4,
+          "p99": 39.5,
+          "max": 39.5
+        },
+        "public_course": {
+          "count": 30,
+          "avg": 15.4,
+          "p50": 13.5,
+          "p90": 20.8,
+          "p95": 23.4,
+          "p99": 70.9,
+          "max": 70.9
+        },
+        "admin": {
+          "count": 22,
+          "avg": 269.8,
+          "p50": 199.2,
+          "p90": 484.1,
+          "p95": 533.5,
+          "p99": 828.9,
+          "max": 828.9
+        },
+        "session": {
+          "count": 117,
+          "avg": 25.2,
+          "p50": 18.2,
+          "p90": 29.1,
+          "p95": 52.5,
+          "p99": 270.6,
+          "max": 285.9
+        },
+        "dashboard": {
+          "count": 101,
+          "avg": 24.2,
+          "p50": 16.6,
+          "p90": 29.4,
+          "p95": 39.8,
+          "p99": 183.6,
+          "max": 336.4
+        },
+        "my_courses": {
+          "count": 46,
+          "avg": 16.9,
+          "p50": 13.4,
+          "p90": 22,
+          "p95": 34,
+          "p99": 105.1,
+          "max": 105.1
+        },
+        "bell": {
+          "count": 38,
+          "avg": 19.8,
+          "p50": 17.9,
+          "p90": 32.9,
+          "p95": 48.7,
+          "p99": 56.6,
+          "max": 56.6
+        },
+        "learn": {
+          "count": 128,
+          "avg": 24.8,
+          "p50": 18.4,
+          "p90": 32.3,
+          "p95": 47.9,
+          "p99": 170.8,
+          "max": 209.2
+        },
+        "course_signed_in": {
+          "count": 46,
+          "avg": 16,
+          "p50": 13.9,
+          "p90": 20.5,
+          "p95": 24.6,
+          "p99": 78.5,
+          "max": 78.5
+        },
+        "live": {
+          "count": 46,
+          "avg": 10.8,
+          "p50": 9.7,
+          "p90": 18.3,
+          "p95": 20.2,
+          "p99": 33.2,
+          "max": 33.2
+        },
+        "my_quizzes": {
+          "count": 53,
+          "avg": 15.1,
+          "p50": 13.5,
+          "p90": 21.1,
+          "p95": 42.3,
+          "p99": 57.8,
+          "max": 57.8
+        },
+        "quiz_untimed": {
+          "count": 36,
+          "avg": 24.6,
+          "p50": 21.6,
+          "p90": 38.1,
+          "p95": 58,
+          "p99": 73.7,
+          "max": 73.7
+        },
+        "quiz_timed": {
+          "count": 60,
+          "avg": 35.7,
+          "p50": 22.1,
+          "p90": 76.2,
+          "p95": 116.2,
+          "p99": 262.2,
+          "max": 262.2
+        },
+        "complete": {
+          "count": 54,
+          "avg": 14.1,
+          "p50": 13.4,
+          "p90": 21.3,
+          "p95": 21.7,
+          "p99": 28,
+          "max": 28
+        },
+        "uncomplete": {
+          "count": 31,
+          "avg": 17.5,
+          "p50": 15.3,
+          "p90": 25.4,
+          "p95": 29.5,
+          "p99": 80,
+          "max": 80
+        },
+        "payment": {
+          "count": 32,
+          "avg": 25.9,
+          "p50": 21.6,
+          "p90": 45,
+          "p95": 51.4,
+          "p99": 55.9,
+          "max": 55.9
+        }
+      },
+      "writes": {
+        "new_quiz_attempts": 96,
+        "expected_quiz_attempts": 96,
+        "new_submitted": 96,
+        "new_answer_rows": 960,
+        "expected_answer_rows": 960,
+        "new_payments": 32,
+        "expected_payments": 32,
+        "all_writes_saved": true
+      },
+      "database": {
+        "commits": 1793,
+        "rollbacks": 1,
+        "deadlocks": 0,
+        "cache_hit_pct": 100,
+        "temp_mb": 0,
+        "samples": 0,
+        "max_active_queries": 0,
+        "max_waiting_on_locks": 0,
+        "lock_wait_samples": 0
+      },
+      "machine": {
+        "samples": 88,
+        "machine_cpu_avg_pct": 95,
+        "machine_cpu_max_pct": 100,
+        "free_ram_min_mb": 420,
+        "postgres_cpu_avg_pct_of_machine": 0,
+        "postgres_cpu_max_pct_of_machine": 1,
+        "postgres_ram_start_mb": 47,
+        "postgres_ram_end_mb": 24,
+        "postgres_ram_max_mb": 102,
+        "load_generator_cpu_avg_pct_of_machine": 0
+      }
+    },
+    {
+      "stage": "3-medium",
+      "virtual_users": 50,
+      "pool": 15,
+      "seconds": 300,
+      "elapsed_s": 301,
+      "page_views": 2978,
+      "page_views_per_s": 9.9,
+      "rpc_calls_per_s": 17.5,
+      "failed": 0,
+      "aborted_clients": 0,
+      "failed_rate_pct": 0,
+      "late_or_failed_in_log": 0,
+      "latency_ms_all": {
+        "count": 2978,
+        "avg": 17.6,
+        "p50": 14.2,
+        "p90": 24,
+        "p95": 30.9,
+        "p99": 117.6,
+        "max": 305.1
+      },
+      "latency_ms_by_action": {
+        "public_home": {
+          "count": 164,
+          "avg": 17.5,
+          "p50": 17.3,
+          "p90": 24.8,
+          "p95": 25.8,
+          "p99": 37.2,
+          "max": 50.3
+        },
+        "public_course": {
+          "count": 88,
+          "avg": 11.6,
+          "p50": 11.4,
+          "p90": 19.4,
+          "p95": 20.6,
+          "p99": 29.1,
+          "max": 29.1
+        },
+        "admin": {
+          "count": 67,
+          "avg": 124.7,
+          "p50": 101.9,
+          "p90": 221.5,
+          "p95": 238.4,
+          "p99": 305.1,
+          "max": 305.1
+        },
+        "session": {
+          "count": 417,
+          "avg": 16.1,
+          "p50": 15.2,
+          "p90": 22.8,
+          "p95": 25.9,
+          "p99": 40.9,
+          "max": 120.9
+        },
+        "dashboard": {
+          "count": 284,
+          "avg": 15.5,
+          "p50": 13.8,
+          "p90": 22.5,
+          "p95": 25.2,
+          "p99": 76.1,
+          "max": 134.6
+        },
+        "my_courses": {
+          "count": 152,
+          "avg": 12.9,
+          "p50": 12.1,
+          "p90": 19.9,
+          "p95": 22.7,
+          "p99": 31.2,
+          "max": 63.6
+        },
+        "bell": {
+          "count": 150,
+          "avg": 13.1,
+          "p50": 12.6,
+          "p90": 20.3,
+          "p95": 26.3,
+          "p99": 47.9,
+          "max": 51.2
+        },
+        "learn": {
+          "count": 423,
+          "avg": 16.5,
+          "p50": 15.3,
+          "p90": 24,
+          "p95": 26.1,
+          "p99": 43,
+          "max": 105.8
+        },
+        "course_signed_in": {
+          "count": 165,
+          "avg": 11.9,
+          "p50": 11.1,
+          "p90": 18.7,
+          "p95": 20.3,
+          "p99": 33.2,
+          "max": 40.9
+        },
+        "live": {
+          "count": 162,
+          "avg": 10.6,
+          "p50": 10.4,
+          "p90": 17.2,
+          "p95": 18.1,
+          "p99": 22.6,
+          "max": 26.8
+        },
+        "my_quizzes": {
+          "count": 152,
+          "avg": 13.6,
+          "p50": 11.9,
+          "p90": 21.2,
+          "p95": 29.5,
+          "p99": 70.3,
+          "max": 79.5
+        },
+        "quiz_untimed": {
+          "count": 149,
+          "avg": 18.9,
+          "p50": 17.2,
+          "p90": 26.7,
+          "p95": 31.7,
+          "p99": 69.4,
+          "max": 110.8
+        },
+        "quiz_timed": {
+          "count": 150,
+          "avg": 20.2,
+          "p50": 18.6,
+          "p90": 27.9,
+          "p95": 38.5,
+          "p99": 68.4,
+          "max": 85.6
+        },
+        "complete": {
+          "count": 232,
+          "avg": 13,
+          "p50": 12.8,
+          "p90": 19.2,
+          "p95": 21.3,
+          "p99": 44.8,
+          "max": 87.7
+        },
+        "uncomplete": {
+          "count": 83,
+          "avg": 12.9,
+          "p50": 12.3,
+          "p90": 20.8,
+          "p95": 23.5,
+          "p99": 33.1,
+          "max": 33.1
+        },
+        "payment": {
+          "count": 140,
+          "avg": 17.7,
+          "p50": 16.4,
+          "p90": 25.1,
+          "p95": 35.9,
+          "p99": 45.2,
+          "max": 72.1
+        }
+      },
+      "writes": {
+        "new_quiz_attempts": 299,
+        "expected_quiz_attempts": 299,
+        "new_submitted": 299,
+        "new_answer_rows": 2990,
+        "expected_answer_rows": 2990,
+        "new_payments": 140,
+        "expected_payments": 140,
+        "all_writes_saved": true
+      },
+      "database": {
+        "commits": 5262,
+        "rollbacks": 1,
+        "deadlocks": 0,
+        "cache_hit_pct": 100,
+        "temp_mb": 0,
+        "samples": 0,
+        "max_active_queries": 0,
+        "max_waiting_on_locks": 0,
+        "lock_wait_samples": 0
+      },
+      "machine": {
+        "samples": 148,
+        "machine_cpu_avg_pct": 35,
+        "machine_cpu_max_pct": 100,
+        "free_ram_min_mb": 639,
+        "postgres_cpu_avg_pct_of_machine": 0,
+        "postgres_cpu_max_pct_of_machine": 2,
+        "postgres_ram_start_mb": 49,
+        "postgres_ram_end_mb": 99,
+        "postgres_ram_max_mb": 110,
+        "load_generator_cpu_avg_pct_of_machine": 0
+      }
+    },
+    {
+      "stage": "4-target",
+      "virtual_users": 100,
+      "pool": 15,
+      "seconds": 600,
+      "elapsed_s": 600,
+      "page_views": 12108,
+      "page_views_per_s": 20.2,
+      "rpc_calls_per_s": 33.8,
+      "failed": 0,
+      "aborted_clients": 0,
+      "failed_rate_pct": 0,
+      "late_or_failed_in_log": 0,
+      "latency_ms_all": {
+        "count": 12108,
+        "avg": 14.6,
+        "p50": 13.1,
+        "p90": 21,
+        "p95": 23.5,
+        "p99": 83.4,
+        "max": 277.3
+      },
+      "latency_ms_by_action": {
+        "public_home": {
+          "count": 609,
+          "avg": 15,
+          "p50": 14.6,
+          "p90": 22,
+          "p95": 23.7,
+          "p99": 27.3,
+          "max": 47.2
+        },
+        "public_course": {
+          "count": 350,
+          "avg": 10.9,
+          "p50": 11,
+          "p90": 17.3,
+          "p95": 18.5,
+          "p99": 19.8,
+          "max": 20.6
+        },
+        "admin": {
+          "count": 242,
+          "avg": 84.9,
+          "p50": 83.6,
+          "p90": 110.5,
+          "p95": 125,
+          "p99": 183.3,
+          "max": 277.3
+        },
+        "session": {
+          "count": 1836,
+          "avg": 14.1,
+          "p50": 14.1,
+          "p90": 21,
+          "p95": 22.6,
+          "p99": 25.4,
+          "max": 69.8
+        },
+        "dashboard": {
+          "count": 1222,
+          "avg": 12.7,
+          "p50": 12.4,
+          "p90": 19.5,
+          "p95": 20.8,
+          "p99": 23.5,
+          "max": 50.7
+        },
+        "my_courses": {
+          "count": 581,
+          "avg": 12.1,
+          "p50": 12.1,
+          "p90": 18.7,
+          "p95": 20.3,
+          "p99": 23.3,
+          "max": 32.4
+        },
+        "bell": {
+          "count": 584,
+          "avg": 10.4,
+          "p50": 9.6,
+          "p90": 17.5,
+          "p95": 19,
+          "p99": 26.4,
+          "max": 32.1
+        },
+        "learn": {
+          "count": 1798,
+          "avg": 14.4,
+          "p50": 14,
+          "p90": 21.3,
+          "p95": 22.9,
+          "p99": 29.2,
+          "max": 64.6
+        },
+        "course_signed_in": {
+          "count": 568,
+          "avg": 11,
+          "p50": 10.8,
+          "p90": 17.3,
+          "p95": 18.5,
+          "p99": 20.6,
+          "max": 61.2
+        },
+        "live": {
+          "count": 660,
+          "avg": 10.2,
+          "p50": 10.1,
+          "p90": 16.8,
+          "p95": 17.8,
+          "p99": 19.9,
+          "max": 29.8
+        },
+        "my_quizzes": {
+          "count": 630,
+          "avg": 10.7,
+          "p50": 10.7,
+          "p90": 16.8,
+          "p95": 18.3,
+          "p99": 21.5,
+          "max": 39.6
+        },
+        "quiz_untimed": {
+          "count": 609,
+          "avg": 16.4,
+          "p50": 16,
+          "p90": 23.7,
+          "p95": 25.2,
+          "p99": 35.3,
+          "max": 48.6
+        },
+        "quiz_timed": {
+          "count": 585,
+          "avg": 16,
+          "p50": 15.5,
+          "p90": 23,
+          "p95": 25.8,
+          "p99": 35.1,
+          "max": 50.3
+        },
+        "complete": {
+          "count": 878,
+          "avg": 11.1,
+          "p50": 10.9,
+          "p90": 17.8,
+          "p95": 19.3,
+          "p99": 21.7,
+          "max": 36.3
+        },
+        "uncomplete": {
+          "count": 354,
+          "avg": 11.5,
+          "p50": 11.2,
+          "p90": 18.4,
+          "p95": 19.5,
+          "p99": 21.8,
+          "max": 35.8
+        },
+        "payment": {
+          "count": 602,
+          "avg": 16,
+          "p50": 15.8,
+          "p90": 23.3,
+          "p95": 25.9,
+          "p99": 32.7,
+          "max": 61.4
+        }
+      },
+      "writes": {
+        "new_quiz_attempts": 1194,
+        "expected_quiz_attempts": 1194,
+        "new_submitted": 1194,
+        "new_answer_rows": 11940,
+        "expected_answer_rows": 11940,
+        "new_payments": 602,
+        "expected_payments": 602,
+        "all_writes_saved": true
+      },
+      "database": {
+        "commits": 20288,
+        "rollbacks": 1,
+        "deadlocks": 0,
+        "cache_hit_pct": 100,
+        "temp_mb": 0,
+        "samples": 0,
+        "max_active_queries": 0,
+        "max_waiting_on_locks": 0,
+        "lock_wait_samples": 0
+      },
+      "machine": {
+        "samples": 297,
+        "machine_cpu_avg_pct": 20,
+        "machine_cpu_max_pct": 100,
+        "free_ram_min_mb": 693,
+        "postgres_cpu_avg_pct_of_machine": 1,
+        "postgres_cpu_max_pct_of_machine": 9,
+        "postgres_ram_start_mb": 87,
+        "postgres_ram_end_mb": 147,
+        "postgres_ram_max_mb": 169,
+        "load_generator_cpu_avg_pct_of_machine": 0
+      }
+    },
+    {
+      "stage": "5-sustained",
+      "virtual_users": 100,
+      "pool": 15,
+      "seconds": 900,
+      "elapsed_s": 900,
+      "page_views": 18001,
+      "page_views_per_s": 20,
+      "rpc_calls_per_s": 33.3,
+      "failed": 0,
+      "aborted_clients": 0,
+      "failed_rate_pct": 0,
+      "late_or_failed_in_log": 0,
+      "latency_ms_all": {
+        "count": 18001,
+        "avg": 17.1,
+        "p50": 14.2,
+        "p90": 22.9,
+        "p95": 26.9,
+        "p99": 109.3,
+        "max": 1127.9
+      },
+      "latency_ms_by_action": {
+        "public_home": {
+          "count": 891,
+          "avg": 17,
+          "p50": 16.8,
+          "p90": 24.2,
+          "p95": 26.8,
+          "p99": 38.2,
+          "max": 49.2
+        },
+        "public_course": {
+          "count": 533,
+          "avg": 11.8,
+          "p50": 11.9,
+          "p90": 18,
+          "p95": 19.1,
+          "p99": 22.1,
+          "max": 26.6
+        },
+        "admin": {
+          "count": 346,
+          "avg": 146.1,
+          "p50": 108.6,
+          "p90": 264.9,
+          "p95": 316.9,
+          "p99": 802.4,
+          "max": 1127.9
+        },
+        "session": {
+          "count": 2669,
+          "avg": 15.8,
+          "p50": 15.2,
+          "p90": 22.7,
+          "p95": 25,
+          "p99": 34.5,
+          "max": 156.5
+        },
+        "dashboard": {
+          "count": 1801,
+          "avg": 13.7,
+          "p50": 13.3,
+          "p90": 20.4,
+          "p95": 22.1,
+          "p99": 28.9,
+          "max": 97.9
+        },
+        "my_courses": {
+          "count": 928,
+          "avg": 13,
+          "p50": 13.2,
+          "p90": 19.7,
+          "p95": 20.9,
+          "p99": 25.1,
+          "max": 44.3
+        },
+        "bell": {
+          "count": 903,
+          "avg": 11.1,
+          "p50": 10.7,
+          "p90": 17.6,
+          "p95": 19.3,
+          "p99": 29.9,
+          "max": 80.9
+        },
+        "learn": {
+          "count": 2731,
+          "avg": 16.4,
+          "p50": 15.8,
+          "p90": 23.8,
+          "p95": 26.2,
+          "p99": 37.9,
+          "max": 187
+        },
+        "course_signed_in": {
+          "count": 895,
+          "avg": 11.7,
+          "p50": 11.6,
+          "p90": 18.2,
+          "p95": 19.7,
+          "p99": 22.7,
+          "max": 52.9
+        },
+        "live": {
+          "count": 923,
+          "avg": 10.7,
+          "p50": 10.5,
+          "p90": 17.2,
+          "p95": 18.2,
+          "p99": 20.4,
+          "max": 36.9
+        },
+        "my_quizzes": {
+          "count": 889,
+          "avg": 11.7,
+          "p50": 11.5,
+          "p90": 18.4,
+          "p95": 20,
+          "p99": 27.5,
+          "max": 49.9
+        },
+        "quiz_untimed": {
+          "count": 916,
+          "avg": 19,
+          "p50": 17.7,
+          "p90": 25.8,
+          "p95": 29.7,
+          "p99": 45.3,
+          "max": 169.1
+        },
+        "quiz_timed": {
+          "count": 902,
+          "avg": 18.8,
+          "p50": 17.6,
+          "p90": 26.9,
+          "p95": 29.9,
+          "p99": 46.5,
+          "max": 268.5
+        },
+        "complete": {
+          "count": 1217,
+          "avg": 11.9,
+          "p50": 11.7,
+          "p90": 18.5,
+          "p95": 19.9,
+          "p99": 23.4,
+          "max": 76.6
+        },
+        "uncomplete": {
+          "count": 564,
+          "avg": 12.3,
+          "p50": 12.7,
+          "p90": 18.9,
+          "p95": 20.1,
+          "p99": 23.5,
+          "max": 52.4
+        },
+        "payment": {
+          "count": 893,
+          "avg": 17.4,
+          "p50": 16.8,
+          "p90": 25.1,
+          "p95": 28.7,
+          "p99": 46.7,
+          "max": 85.6
+        }
+      },
+      "writes": {
+        "new_quiz_attempts": 1818,
+        "expected_quiz_attempts": 1818,
+        "new_submitted": 1818,
+        "new_answer_rows": 18180,
+        "expected_answer_rows": 18180,
+        "new_payments": 893,
+        "expected_payments": 893,
+        "all_writes_saved": true
+      },
+      "database": {
+        "commits": 29953,
+        "rollbacks": 1,
+        "deadlocks": 0,
+        "cache_hit_pct": 100,
+        "temp_mb": 0,
+        "samples": 0,
+        "max_active_queries": 0,
+        "max_waiting_on_locks": 0,
+        "lock_wait_samples": 0
+      },
+      "machine": {
+        "samples": 445,
+        "machine_cpu_avg_pct": 31,
+        "machine_cpu_max_pct": 100,
+        "free_ram_min_mb": 929,
+        "postgres_cpu_avg_pct_of_machine": 1,
+        "postgres_cpu_max_pct_of_machine": 12,
+        "postgres_ram_start_mb": 88,
+        "postgres_ram_end_mb": 147,
+        "postgres_ram_max_mb": 170,
+        "load_generator_cpu_avg_pct_of_machine": 0
+      }
+    },
+    {
+      "stage": "6a-spike-33",
+      "virtual_users": 33,
+      "pool": 15,
+      "seconds": 10,
+      "elapsed_s": 10,
+      "page_views": 82,
+      "page_views_per_s": 8.2,
+      "rpc_calls_per_s": 26.1,
+      "failed": 0,
+      "aborted_clients": 0,
+      "failed_rate_pct": 0,
+      "late_or_failed_in_log": 0,
+      "latency_ms_all": {
+        "count": 82,
+        "avg": 35,
+        "p50": 27.7,
+        "p90": 57.8,
+        "p95": 69,
+        "p99": 199.6,
+        "max": 199.6
+      },
+      "latency_ms_by_action": {
+        "public_home": {
+          "count": 2,
+          "avg": 27.6,
+          "p50": 27.8,
+          "p90": 27.8,
+          "p95": 27.8,
+          "p99": 27.8,
+          "max": 27.8
+        },
+        "public_course": {
+          "count": 3,
+          "avg": 19.7,
+          "p50": 20.8,
+          "p90": 22.9,
+          "p95": 22.9,
+          "p99": 22.9,
+          "max": 22.9
+        },
+        "admin": {
+          "count": 2,
+          "avg": 192.7,
+          "p50": 199.6,
+          "p90": 199.6,
+          "p95": 199.6,
+          "p99": 199.6,
+          "max": 199.6
+        },
+        "session": {
+          "count": 8,
+          "avg": 41.1,
+          "p50": 52.1,
+          "p90": 60.9,
+          "p95": 60.9,
+          "p99": 60.9,
+          "max": 60.9
+        },
+        "dashboard": {
+          "count": 9,
+          "avg": 35.5,
+          "p50": 24,
+          "p90": 84,
+          "p95": 84,
+          "p99": 84,
+          "max": 84
+        },
+        "my_courses": {
+          "count": 3,
+          "avg": 30.4,
+          "p50": 28.7,
+          "p90": 45.1,
+          "p95": 45.1,
+          "p99": 45.1,
+          "max": 45.1
+        },
+        "bell": {
+          "count": 8,
+          "avg": 35.3,
+          "p50": 32,
+          "p90": 69.7,
+          "p95": 69.7,
+          "p99": 69.7,
+          "max": 69.7
+        },
+        "learn": {
+          "count": 8,
+          "avg": 30.2,
+          "p50": 30.2,
+          "p90": 50.3,
+          "p95": 50.3,
+          "p99": 50.3,
+          "max": 50.3
+        },
+        "course_signed_in": {
+          "count": 2,
+          "avg": 41.5,
+          "p50": 47.3,
+          "p90": 47.3,
+          "p95": 47.3,
+          "p99": 47.3,
+          "max": 47.3
+        },
+        "live": {
+          "count": 1,
+          "avg": 8.7,
+          "p50": 8.7,
+          "p90": 8.7,
+          "p95": 8.7,
+          "p99": 8.7,
+          "max": 8.7
+        },
+        "my_quizzes": {
+          "count": 5,
+          "avg": 26.1,
+          "p50": 27.7,
+          "p90": 34.7,
+          "p95": 34.7,
+          "p99": 34.7,
+          "max": 34.7
+        },
+        "quiz_untimed": {
+          "count": 7,
+          "avg": 32.6,
+          "p50": 33.3,
+          "p90": 58.4,
+          "p95": 58.4,
+          "p99": 58.4,
+          "max": 58.4
+        },
+        "quiz_timed": {
+          "count": 4,
+          "avg": 42.5,
+          "p50": 52,
+          "p90": 69,
+          "p95": 69,
+          "p99": 69,
+          "max": 69
+        },
+        "complete": {
+          "count": 9,
+          "avg": 24.6,
+          "p50": 22.7,
+          "p90": 45.2,
+          "p95": 45.2,
+          "p99": 45.2,
+          "max": 45.2
+        },
+        "uncomplete": {
+          "count": 7,
+          "avg": 19.4,
+          "p50": 21,
+          "p90": 24.7,
+          "p95": 24.7,
+          "p99": 24.7,
+          "max": 24.7
+        },
+        "payment": {
+          "count": 4,
+          "avg": 33,
+          "p50": 36.4,
+          "p90": 39.4,
+          "p95": 39.4,
+          "p99": 39.4,
+          "max": 39.4
+        }
+      },
+      "writes": {
+        "new_quiz_attempts": 11,
+        "expected_quiz_attempts": 11,
+        "new_submitted": 11,
+        "new_answer_rows": 110,
+        "expected_answer_rows": 110,
+        "new_payments": 4,
+        "expected_payments": 4,
+        "all_writes_saved": true
+      },
+      "database": {
+        "commits": 261,
+        "rollbacks": 1,
+        "deadlocks": 0,
+        "cache_hit_pct": 100,
+        "temp_mb": 0,
+        "samples": 0,
+        "max_active_queries": 0,
+        "max_waiting_on_locks": 0,
+        "lock_wait_samples": 0
+      },
+      "machine": {
+        "samples": 4,
+        "machine_cpu_avg_pct": 54,
+        "machine_cpu_max_pct": 100,
+        "free_ram_min_mb": 2636,
+        "postgres_cpu_avg_pct_of_machine": 1,
+        "postgres_cpu_max_pct_of_machine": 1,
+        "postgres_ram_start_mb": 58,
+        "postgres_ram_end_mb": 80,
+        "postgres_ram_max_mb": 80,
+        "load_generator_cpu_avg_pct_of_machine": 0
+      }
+    },
+    {
+      "stage": "6b-spike-66",
+      "virtual_users": 66,
+      "pool": 15,
+      "seconds": 10,
+      "elapsed_s": 10,
+      "page_views": 124,
+      "page_views_per_s": 12.4,
+      "rpc_calls_per_s": 38.3,
+      "failed": 0,
+      "aborted_clients": 0,
+      "failed_rate_pct": 0,
+      "late_or_failed_in_log": 0,
+      "latency_ms_all": {
+        "count": 124,
+        "avg": 30.5,
+        "p50": 23.8,
+        "p90": 61.9,
+        "p95": 67.5,
+        "p99": 94.5,
+        "max": 114
+      },
+      "latency_ms_by_action": {
+        "public_home": {
+          "count": 9,
+          "avg": 28.3,
+          "p50": 23.8,
+          "p90": 60.8,
+          "p95": 60.8,
+          "p99": 60.8,
+          "max": 60.8
+        },
+        "public_course": {
+          "count": 0,
+          "avg": 0,
+          "p50": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "admin": {
+          "count": 0,
+          "avg": 0,
+          "p50": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "session": {
+          "count": 17,
+          "avg": 37.6,
+          "p50": 26.7,
+          "p90": 71.9,
+          "p95": 114,
+          "p99": 114,
+          "max": 114
+        },
+        "dashboard": {
+          "count": 14,
+          "avg": 25.9,
+          "p50": 25.4,
+          "p90": 39.1,
+          "p95": 56.6,
+          "p99": 56.6,
+          "max": 56.6
+        },
+        "my_courses": {
+          "count": 3,
+          "avg": 14.2,
+          "p50": 13.6,
+          "p90": 15.8,
+          "p95": 15.8,
+          "p99": 15.8,
+          "max": 15.8
+        },
+        "bell": {
+          "count": 6,
+          "avg": 24.2,
+          "p50": 21,
+          "p90": 41.1,
+          "p95": 41.1,
+          "p99": 41.1,
+          "max": 41.1
+        },
+        "learn": {
+          "count": 18,
+          "avg": 37.2,
+          "p50": 28.4,
+          "p90": 69.1,
+          "p95": 69.2,
+          "p99": 69.2,
+          "max": 69.2
+        },
+        "course_signed_in": {
+          "count": 7,
+          "avg": 16.1,
+          "p50": 17.3,
+          "p90": 21.6,
+          "p95": 21.6,
+          "p99": 21.6,
+          "max": 21.6
+        },
+        "live": {
+          "count": 6,
+          "avg": 27,
+          "p50": 35.2,
+          "p90": 51,
+          "p95": 51,
+          "p99": 51,
+          "max": 51
+        },
+        "my_quizzes": {
+          "count": 9,
+          "avg": 19.8,
+          "p50": 17.4,
+          "p90": 67.5,
+          "p95": 67.5,
+          "p99": 67.5,
+          "max": 67.5
+        },
+        "quiz_untimed": {
+          "count": 8,
+          "avg": 56.3,
+          "p50": 53.4,
+          "p90": 94.5,
+          "p95": 94.5,
+          "p99": 94.5,
+          "max": 94.5
+        },
+        "quiz_timed": {
+          "count": 10,
+          "avg": 39.9,
+          "p50": 47.1,
+          "p90": 67,
+          "p95": 67,
+          "p99": 67,
+          "max": 67
+        },
+        "complete": {
+          "count": 12,
+          "avg": 18.5,
+          "p50": 17.2,
+          "p90": 32.7,
+          "p95": 34.7,
+          "p99": 34.7,
+          "max": 34.7
+        },
+        "uncomplete": {
+          "count": 0,
+          "avg": 0,
+          "p50": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "payment": {
+          "count": 5,
+          "avg": 28.1,
+          "p50": 27,
+          "p90": 40.3,
+          "p95": 40.3,
+          "p99": 40.3,
+          "max": 40.3
+        }
+      },
+      "writes": {
+        "new_quiz_attempts": 18,
+        "expected_quiz_attempts": 18,
+        "new_submitted": 18,
+        "new_answer_rows": 180,
+        "expected_answer_rows": 180,
+        "new_payments": 5,
+        "expected_payments": 5,
+        "all_writes_saved": true
+      },
+      "database": {
+        "commits": 383,
+        "rollbacks": 1,
+        "deadlocks": 0,
+        "cache_hit_pct": 100,
+        "temp_mb": 0,
+        "samples": 0,
+        "max_active_queries": 0,
+        "max_waiting_on_locks": 0,
+        "lock_wait_samples": 0
+      },
+      "machine": {
+        "samples": 4,
+        "machine_cpu_avg_pct": 75,
+        "machine_cpu_max_pct": 100,
+        "free_ram_min_mb": 2203,
+        "postgres_cpu_avg_pct_of_machine": 1,
+        "postgres_cpu_max_pct_of_machine": 1,
+        "postgres_ram_start_mb": 63,
+        "postgres_ram_end_mb": 82,
+        "postgres_ram_max_mb": 82,
+        "load_generator_cpu_avg_pct_of_machine": 0
+      }
+    },
+    {
+      "stage": "6c-spike-100",
+      "virtual_users": 100,
+      "pool": 15,
+      "seconds": 10,
+      "elapsed_s": 10,
+      "page_views": 190,
+      "page_views_per_s": 19,
+      "rpc_calls_per_s": 53.2,
+      "failed": 0,
+      "aborted_clients": 0,
+      "failed_rate_pct": 0,
+      "late_or_failed_in_log": 0,
+      "latency_ms_all": {
+        "count": 190,
+        "avg": 29.9,
+        "p50": 22.7,
+        "p90": 50.3,
+        "p95": 62.2,
+        "p99": 220.2,
+        "max": 252.7
+      },
+      "latency_ms_by_action": {
+        "public_home": {
+          "count": 9,
+          "avg": 31.4,
+          "p50": 26.4,
+          "p90": 63.7,
+          "p95": 63.7,
+          "p99": 63.7,
+          "max": 63.7
+        },
+        "public_course": {
+          "count": 5,
+          "avg": 12.9,
+          "p50": 14,
+          "p90": 19.6,
+          "p95": 19.6,
+          "p99": 19.6,
+          "max": 19.6
+        },
+        "admin": {
+          "count": 4,
+          "avg": 211.7,
+          "p50": 220.2,
+          "p90": 252.7,
+          "p95": 252.7,
+          "p99": 252.7,
+          "max": 252.7
+        },
+        "session": {
+          "count": 31,
+          "avg": 25.3,
+          "p50": 24.7,
+          "p90": 35.8,
+          "p95": 51.2,
+          "p99": 54.2,
+          "max": 54.2
+        },
+        "dashboard": {
+          "count": 15,
+          "avg": 32.3,
+          "p50": 28.4,
+          "p90": 48,
+          "p95": 73.6,
+          "p99": 73.6,
+          "max": 73.6
+        },
+        "my_courses": {
+          "count": 11,
+          "avg": 22.3,
+          "p50": 16.5,
+          "p90": 34,
+          "p95": 69.7,
+          "p99": 69.7,
+          "max": 69.7
+        },
+        "bell": {
+          "count": 6,
+          "avg": 29,
+          "p50": 23.7,
+          "p90": 62.9,
+          "p95": 62.9,
+          "p99": 62.9,
+          "max": 62.9
+        },
+        "learn": {
+          "count": 27,
+          "avg": 28.7,
+          "p50": 24.1,
+          "p90": 50.3,
+          "p95": 59,
+          "p99": 66.8,
+          "max": 66.8
+        },
+        "course_signed_in": {
+          "count": 15,
+          "avg": 15.5,
+          "p50": 16,
+          "p90": 23.7,
+          "p95": 24.5,
+          "p99": 24.5,
+          "max": 24.5
+        },
+        "live": {
+          "count": 13,
+          "avg": 15,
+          "p50": 15.3,
+          "p90": 23.7,
+          "p95": 30.3,
+          "p99": 30.3,
+          "max": 30.3
+        },
+        "my_quizzes": {
+          "count": 7,
+          "avg": 23.2,
+          "p50": 22.1,
+          "p90": 43.5,
+          "p95": 43.5,
+          "p99": 43.5,
+          "max": 43.5
+        },
+        "quiz_untimed": {
+          "count": 11,
+          "avg": 40,
+          "p50": 43.2,
+          "p90": 53,
+          "p95": 62.2,
+          "p99": 62.2,
+          "max": 62.2
+        },
+        "quiz_timed": {
+          "count": 10,
+          "avg": 42.3,
+          "p50": 48.8,
+          "p90": 60.9,
+          "p95": 60.9,
+          "p99": 60.9,
+          "max": 60.9
+        },
+        "complete": {
+          "count": 12,
+          "avg": 16.9,
+          "p50": 17.5,
+          "p90": 26.1,
+          "p95": 28,
+          "p99": 28,
+          "max": 28
+        },
+        "uncomplete": {
+          "count": 6,
+          "avg": 17.4,
+          "p50": 20.6,
+          "p90": 22.8,
+          "p95": 22.8,
+          "p99": 22.8,
+          "max": 22.8
+        },
+        "payment": {
+          "count": 8,
+          "avg": 32.8,
+          "p50": 34.9,
+          "p90": 48.2,
+          "p95": 48.2,
+          "p99": 48.2,
+          "max": 48.2
+        }
+      },
+      "writes": {
+        "new_quiz_attempts": 21,
+        "expected_quiz_attempts": 21,
+        "new_submitted": 21,
+        "new_answer_rows": 210,
+        "expected_answer_rows": 210,
+        "new_payments": 8,
+        "expected_payments": 8,
+        "all_writes_saved": true
+      },
+      "database": {
+        "commits": 532,
+        "rollbacks": 1,
+        "deadlocks": 0,
+        "cache_hit_pct": 100,
+        "temp_mb": 0,
+        "samples": 0,
+        "max_active_queries": 0,
+        "max_waiting_on_locks": 0,
+        "lock_wait_samples": 0
+      },
+      "machine": {
+        "samples": 4,
+        "machine_cpu_avg_pct": 75,
+        "machine_cpu_max_pct": 100,
+        "free_ram_min_mb": 2113,
+        "postgres_cpu_avg_pct_of_machine": 1,
+        "postgres_cpu_max_pct_of_machine": 3,
+        "postgres_ram_start_mb": 75,
+        "postgres_ram_end_mb": 96,
+        "postgres_ram_max_mb": 96,
+        "load_generator_cpu_avg_pct_of_machine": 0
+      }
+    },
+    {
+      "stage": "6d-spike-hold",
+      "virtual_users": 100,
+      "pool": 15,
+      "seconds": 60,
+      "elapsed_s": 60,
+      "page_views": 1197,
+      "page_views_per_s": 20,
+      "rpc_calls_per_s": 38.7,
+      "failed": 0,
+      "aborted_clients": 0,
+      "failed_rate_pct": 0,
+      "late_or_failed_in_log": 0,
+      "latency_ms_all": {
+        "count": 1197,
+        "avg": 16.1,
+        "p50": 13.6,
+        "p90": 25.2,
+        "p95": 38.9,
+        "p99": 66.7,
+        "max": 252.5
+      },
+      "latency_ms_by_action": {
+        "public_home": {
+          "count": 65,
+          "avg": 16,
+          "p50": 14.5,
+          "p90": 25,
+          "p95": 27.8,
+          "p99": 39.7,
+          "max": 39.7
+        },
+        "public_course": {
+          "count": 43,
+          "avg": 10.8,
+          "p50": 8.3,
+          "p90": 19.3,
+          "p95": 20.6,
+          "p99": 36.9,
+          "max": 36.9
+        },
+        "admin": {
+          "count": 23,
+          "avg": 85.8,
+          "p50": 65.1,
+          "p90": 230.8,
+          "p95": 232.9,
+          "p99": 252.5,
+          "max": 252.5
+        },
+        "session": {
+          "count": 175,
+          "avg": 14.3,
+          "p50": 13.8,
+          "p90": 21.9,
+          "p95": 26.5,
+          "p99": 39.6,
+          "max": 51
+        },
+        "dashboard": {
+          "count": 109,
+          "avg": 16.6,
+          "p50": 14,
+          "p90": 26.3,
+          "p95": 53.8,
+          "p99": 72.8,
+          "max": 74.5
+        },
+        "my_courses": {
+          "count": 67,
+          "avg": 13.6,
+          "p50": 12.5,
+          "p90": 21.8,
+          "p95": 23.5,
+          "p99": 54.7,
+          "max": 54.7
+        },
+        "bell": {
+          "count": 66,
+          "avg": 13.6,
+          "p50": 12.5,
+          "p90": 25.7,
+          "p95": 31.9,
+          "p99": 66.7,
+          "max": 66.7
+        },
+        "learn": {
+          "count": 160,
+          "avg": 16.5,
+          "p50": 14.9,
+          "p90": 26.2,
+          "p95": 34.3,
+          "p99": 62.1,
+          "max": 64.5
+        },
+        "course_signed_in": {
+          "count": 63,
+          "avg": 11.8,
+          "p50": 10.5,
+          "p90": 20,
+          "p95": 23.2,
+          "p99": 27.6,
+          "max": 27.6
+        },
+        "live": {
+          "count": 69,
+          "avg": 10.4,
+          "p50": 9.6,
+          "p90": 18.5,
+          "p95": 19.5,
+          "p99": 24.2,
+          "max": 24.2
+        },
+        "my_quizzes": {
+          "count": 61,
+          "avg": 11.1,
+          "p50": 9.3,
+          "p90": 19.6,
+          "p95": 29.4,
+          "p99": 39.9,
+          "max": 39.9
+        },
+        "quiz_untimed": {
+          "count": 43,
+          "avg": 21.7,
+          "p50": 18.9,
+          "p90": 32.6,
+          "p95": 52.5,
+          "p99": 66.7,
+          "max": 66.7
+        },
+        "quiz_timed": {
+          "count": 61,
+          "avg": 20.5,
+          "p50": 16.6,
+          "p90": 40.8,
+          "p95": 45.5,
+          "p99": 83.2,
+          "max": 83.2
+        },
+        "complete": {
+          "count": 81,
+          "avg": 11.3,
+          "p50": 11.8,
+          "p90": 17.6,
+          "p95": 18.6,
+          "p99": 24.9,
+          "max": 24.9
+        },
+        "uncomplete": {
+          "count": 54,
+          "avg": 12.5,
+          "p50": 11.3,
+          "p90": 20.8,
+          "p95": 22.2,
+          "p99": 29.5,
+          "max": 29.5
+        },
+        "payment": {
+          "count": 57,
+          "avg": 19.7,
+          "p50": 19.4,
+          "p90": 34.5,
+          "p95": 47.5,
+          "p99": 48.8,
+          "max": 48.8
+        }
+      },
+      "writes": {
+        "new_quiz_attempts": 104,
+        "expected_quiz_attempts": 104,
+        "new_submitted": 104,
+        "new_answer_rows": 1040,
+        "expected_answer_rows": 1040,
+        "new_payments": 57,
+        "expected_payments": 57,
+        "all_writes_saved": true
+      },
+      "database": {
+        "commits": 2320,
+        "rollbacks": 1,
+        "deadlocks": 0,
+        "cache_hit_pct": 100,
+        "temp_mb": 0,
+        "samples": 0,
+        "max_active_queries": 0,
+        "max_waiting_on_locks": 0,
+        "lock_wait_samples": 0
+      },
+      "machine": {
+        "samples": 29,
+        "machine_cpu_avg_pct": 22,
+        "machine_cpu_max_pct": 100,
+        "free_ram_min_mb": 2061,
+        "postgres_cpu_avg_pct_of_machine": 1,
+        "postgres_cpu_max_pct_of_machine": 2,
+        "postgres_ram_start_mb": 68,
+        "postgres_ram_end_mb": 116,
+        "postgres_ram_max_mb": 116,
+        "load_generator_cpu_avg_pct_of_machine": 0
+      }
+    },
+    {
+      "stage": "7-recovery",
+      "virtual_users": 10,
+      "pool": 15,
+      "seconds": 120,
+      "elapsed_s": 119,
+      "page_views": 224,
+      "page_views_per_s": 1.9,
+      "rpc_calls_per_s": 5.3,
+      "failed": 0,
+      "aborted_clients": 0,
+      "failed_rate_pct": 0,
+      "late_or_failed_in_log": 0,
+      "latency_ms_all": {
+        "count": 224,
+        "avg": 22.8,
+        "p50": 16.4,
+        "p90": 31.8,
+        "p95": 65.4,
+        "p99": 167.7,
+        "max": 248.7
+      },
+      "latency_ms_by_action": {
+        "public_home": {
+          "count": 11,
+          "avg": 25,
+          "p50": 17.8,
+          "p90": 56.7,
+          "p95": 65.4,
+          "p99": 65.4,
+          "max": 65.4
+        },
+        "public_course": {
+          "count": 6,
+          "avg": 14.9,
+          "p50": 15.2,
+          "p90": 21.4,
+          "p95": 21.4,
+          "p99": 21.4,
+          "max": 21.4
+        },
+        "admin": {
+          "count": 6,
+          "avg": 105.7,
+          "p50": 86.1,
+          "p90": 248.7,
+          "p95": 248.7,
+          "p99": 248.7,
+          "max": 248.7
+        },
+        "session": {
+          "count": 30,
+          "avg": 16,
+          "p50": 14.3,
+          "p90": 24.6,
+          "p95": 26.1,
+          "p99": 31.8,
+          "max": 31.8
+        },
+        "dashboard": {
+          "count": 21,
+          "avg": 16.5,
+          "p50": 15.9,
+          "p90": 23.9,
+          "p95": 26.2,
+          "p99": 32.1,
+          "max": 32.1
+        },
+        "my_courses": {
+          "count": 11,
+          "avg": 15.5,
+          "p50": 16.5,
+          "p90": 19,
+          "p95": 26.1,
+          "p99": 26.1,
+          "max": 26.1
+        },
+        "bell": {
+          "count": 9,
+          "avg": 16.4,
+          "p50": 20.4,
+          "p90": 22.8,
+          "p95": 22.8,
+          "p99": 22.8,
+          "max": 22.8
+        },
+        "learn": {
+          "count": 41,
+          "avg": 31.8,
+          "p50": 17.6,
+          "p90": 43.4,
+          "p95": 167.5,
+          "p99": 195.1,
+          "max": 195.1
+        },
+        "course_signed_in": {
+          "count": 10,
+          "avg": 12.1,
+          "p50": 12.1,
+          "p90": 33.9,
+          "p95": 33.9,
+          "p99": 33.9,
+          "max": 33.9
+        },
+        "live": {
+          "count": 9,
+          "avg": 11.3,
+          "p50": 11.3,
+          "p90": 16.8,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "my_quizzes": {
+          "count": 8,
+          "avg": 14.3,
+          "p50": 18,
+          "p90": 20.8,
+          "p95": 20.8,
+          "p99": 20.8,
+          "max": 20.8
+        },
+        "quiz_untimed": {
+          "count": 12,
+          "avg": 20,
+          "p50": 22.4,
+          "p90": 26.7,
+          "p95": 41.8,
+          "p99": 41.8,
+          "max": 41.8
+        },
+        "quiz_timed": {
+          "count": 15,
+          "avg": 28.7,
+          "p50": 27.6,
+          "p90": 38.2,
+          "p95": 90.6,
+          "p99": 90.6,
+          "max": 90.6
+        },
+        "complete": {
+          "count": 18,
+          "avg": 14,
+          "p50": 13.4,
+          "p90": 25.7,
+          "p95": 30.4,
+          "p99": 30.4,
+          "max": 30.4
+        },
+        "uncomplete": {
+          "count": 5,
+          "avg": 21.8,
+          "p50": 19.5,
+          "p90": 39.1,
+          "p95": 39.1,
+          "p99": 39.1,
+          "max": 39.1
+        },
+        "payment": {
+          "count": 12,
+          "avg": 24.5,
+          "p50": 24,
+          "p90": 33.3,
+          "p95": 62.7,
+          "p99": 62.7,
+          "max": 62.7
+        }
+      },
+      "writes": {
+        "new_quiz_attempts": 27,
+        "expected_quiz_attempts": 27,
+        "new_submitted": 27,
+        "new_answer_rows": 270,
+        "expected_answer_rows": 270,
+        "new_payments": 12,
+        "expected_payments": 12,
+        "all_writes_saved": true
+      },
+      "database": {
+        "commits": 639,
+        "rollbacks": 1,
+        "deadlocks": 0,
+        "cache_hit_pct": 100,
+        "temp_mb": 0,
+        "samples": 0,
+        "max_active_queries": 0,
+        "max_waiting_on_locks": 0,
+        "lock_wait_samples": 0
+      },
+      "machine": {
+        "samples": 59,
+        "machine_cpu_avg_pct": 15,
+        "machine_cpu_max_pct": 100,
+        "free_ram_min_mb": 2226,
+        "postgres_cpu_avg_pct_of_machine": 0,
+        "postgres_cpu_max_pct_of_machine": 1,
+        "postgres_ram_start_mb": 42,
+        "postgres_ram_end_mb": 21,
+        "postgres_ram_max_mb": 92,
+        "load_generator_cpu_avg_pct_of_machine": 0
+      }
+    },
+    {
+      "stage": "8-capacity-pool15",
+      "virtual_users": null,
+      "pool": 15,
+      "seconds": 60,
+      "elapsed_s": 60,
+      "page_views": 64973,
+      "page_views_per_s": 1082.9,
+      "rpc_calls_per_s": 1786,
+      "failed": 0,
+      "aborted_clients": 0,
+      "failed_rate_pct": 0,
+      "late_or_failed_in_log": 0,
+      "latency_ms_all": {
+        "count": 64973,
+        "avg": 13.8,
+        "p50": 7.8,
+        "p90": 14.8,
+        "p95": 18.8,
+        "p99": 287.4,
+        "max": 562.7
+      },
+      "latency_ms_by_action": {
+        "public_home": {
+          "count": 3294,
+          "avg": 14.2,
+          "p50": 13.4,
+          "p90": 19.5,
+          "p95": 22.6,
+          "p99": 30.9,
+          "max": 47.2
+        },
+        "public_course": {
+          "count": 1929,
+          "avg": 3.2,
+          "p50": 2.9,
+          "p90": 4,
+          "p95": 5.3,
+          "p99": 8.4,
+          "max": 33.4
+        },
+        "admin": {
+          "count": 1377,
+          "avg": 291.9,
+          "p50": 283.7,
+          "p90": 383.9,
+          "p95": 415.4,
+          "p99": 480.5,
+          "max": 562.7
+        },
+        "session": {
+          "count": 9622,
+          "avg": 10.7,
+          "p50": 9.8,
+          "p90": 14.9,
+          "p95": 17.4,
+          "p99": 24.3,
+          "max": 69.8
+        },
+        "dashboard": {
+          "count": 6644,
+          "avg": 9.6,
+          "p50": 8.7,
+          "p90": 13.6,
+          "p95": 16,
+          "p99": 22.2,
+          "max": 114.3
+        },
+        "my_courses": {
+          "count": 3193,
+          "avg": 6.3,
+          "p50": 5.5,
+          "p90": 9.5,
+          "p95": 10.9,
+          "p99": 14.9,
+          "max": 36.8
+        },
+        "bell": {
+          "count": 3318,
+          "avg": 2,
+          "p50": 1.8,
+          "p90": 2.4,
+          "p95": 2.9,
+          "p99": 5.8,
+          "max": 48.6
+        },
+        "learn": {
+          "count": 9711,
+          "avg": 11.6,
+          "p50": 10.6,
+          "p90": 16,
+          "p95": 18.6,
+          "p99": 25.4,
+          "max": 86.3
+        },
+        "course_signed_in": {
+          "count": 3249,
+          "avg": 3.3,
+          "p50": 3,
+          "p90": 4.2,
+          "p95": 5.8,
+          "p99": 8.4,
+          "max": 26.9
+        },
+        "live": {
+          "count": 3209,
+          "avg": 1.7,
+          "p50": 1.6,
+          "p90": 2,
+          "p95": 2.3,
+          "p99": 3.8,
+          "max": 42
+        },
+        "my_quizzes": {
+          "count": 3171,
+          "avg": 2.6,
+          "p50": 2.4,
+          "p90": 3.3,
+          "p95": 4.2,
+          "p99": 6.6,
+          "max": 19.3
+        },
+        "quiz_untimed": {
+          "count": 3238,
+          "avg": 12,
+          "p50": 11,
+          "p90": 17.5,
+          "p95": 20.9,
+          "p99": 32.5,
+          "max": 51.3
+        },
+        "quiz_timed": {
+          "count": 3282,
+          "avg": 11,
+          "p50": 10.1,
+          "p90": 16.6,
+          "p95": 20,
+          "p99": 31.1,
+          "max": 57.8
+        },
+        "complete": {
+          "count": 4528,
+          "avg": 2.3,
+          "p50": 2.1,
+          "p90": 2.9,
+          "p95": 3.4,
+          "p99": 6.5,
+          "max": 45.5
+        },
+        "uncomplete": {
+          "count": 1923,
+          "avg": 2.5,
+          "p50": 2.4,
+          "p90": 3.1,
+          "p95": 4,
+          "p99": 6.7,
+          "max": 11.8
+        },
+        "payment": {
+          "count": 3285,
+          "avg": 5.5,
+          "p50": 5.2,
+          "p90": 6.5,
+          "p95": 7.4,
+          "p99": 13.6,
+          "max": 69.4
+        }
+      },
+      "writes": {
+        "new_quiz_attempts": 6520,
+        "expected_quiz_attempts": 6520,
+        "new_submitted": 6520,
+        "new_answer_rows": 65200,
+        "expected_answer_rows": 65200,
+        "new_payments": 3285,
+        "expected_payments": 3285,
+        "all_writes_saved": true
+      },
+      "database": {
+        "commits": 107159,
+        "rollbacks": 1,
+        "deadlocks": 0,
+        "cache_hit_pct": 100,
+        "temp_mb": 0,
+        "samples": 0,
+        "max_active_queries": 0,
+        "max_waiting_on_locks": 0,
+        "lock_wait_samples": 0
+      },
+      "machine": {
+        "samples": 29,
+        "machine_cpu_avg_pct": 76,
+        "machine_cpu_max_pct": 100,
+        "free_ram_min_mb": 2693,
+        "postgres_cpu_avg_pct_of_machine": 42,
+        "postgres_cpu_max_pct_of_machine": 52,
+        "postgres_ram_start_mb": 148,
+        "postgres_ram_end_mb": 150,
+        "postgres_ram_max_mb": 150,
+        "load_generator_cpu_avg_pct_of_machine": 6
+      }
+    },
+    {
+      "stage": "9-capacity-pool60",
+      "virtual_users": null,
+      "pool": 60,
+      "seconds": 60,
+      "elapsed_s": 61,
+      "page_views": 57971,
+      "page_views_per_s": 966.2,
+      "rpc_calls_per_s": 1609.9,
+      "failed": 0,
+      "aborted_clients": 0,
+      "failed_rate_pct": 0,
+      "late_or_failed_in_log": 0,
+      "latency_ms_all": {
+        "count": 57971,
+        "avg": 60.6,
+        "p50": 26.8,
+        "p90": 69.6,
+        "p95": 96.5,
+        "p99": 1486.5,
+        "max": 3133.8
+      },
+      "latency_ms_by_action": {
+        "public_home": {
+          "count": 2835,
+          "avg": 56.4,
+          "p50": 53.6,
+          "p90": 87.9,
+          "p95": 103.4,
+          "p99": 135.9,
+          "max": 214.6
+        },
+        "public_course": {
+          "count": 1794,
+          "avg": 8.4,
+          "p50": 3.4,
+          "p90": 25.8,
+          "p95": 36.3,
+          "p99": 64.5,
+          "max": 175.4
+        },
+        "admin": {
+          "count": 1155,
+          "avg": 1463.5,
+          "p50": 1470.9,
+          "p90": 1891.3,
+          "p95": 2025.4,
+          "p99": 2329.8,
+          "max": 3133.8
+        },
+        "session": {
+          "count": 8690,
+          "avg": 44.5,
+          "p50": 32.5,
+          "p90": 70.4,
+          "p95": 88,
+          "p99": 127,
+          "max": 2789.2
+        },
+        "dashboard": {
+          "count": 5849,
+          "avg": 39.8,
+          "p50": 30.6,
+          "p90": 61.7,
+          "p95": 72.7,
+          "p99": 103.2,
+          "max": 1953.9
+        },
+        "my_courses": {
+          "count": 2863,
+          "avg": 24.7,
+          "p50": 24.6,
+          "p90": 43.4,
+          "p95": 52.8,
+          "p99": 72.4,
+          "max": 2049.7
+        },
+        "bell": {
+          "count": 2863,
+          "avg": 8.7,
+          "p50": 2.2,
+          "p90": 27.3,
+          "p95": 40.2,
+          "p99": 89.3,
+          "max": 340.4
+        },
+        "learn": {
+          "count": 8644,
+          "avg": 43.7,
+          "p50": 32.9,
+          "p90": 71.8,
+          "p95": 87.4,
+          "p99": 128.2,
+          "max": 2847.2
+        },
+        "course_signed_in": {
+          "count": 2876,
+          "avg": 8.8,
+          "p50": 3.5,
+          "p90": 25.6,
+          "p95": 35.2,
+          "p99": 59.5,
+          "max": 385.5
+        },
+        "live": {
+          "count": 2978,
+          "avg": 5.3,
+          "p50": 1.9,
+          "p90": 7.4,
+          "p95": 28.9,
+          "p99": 54,
+          "max": 259.2
+        },
+        "my_quizzes": {
+          "count": 2941,
+          "avg": 12.3,
+          "p50": 3.7,
+          "p90": 29.9,
+          "p95": 41.5,
+          "p99": 86.2,
+          "max": 773.4
+        },
+        "quiz_untimed": {
+          "count": 2912,
+          "avg": 59,
+          "p50": 44.5,
+          "p90": 98.8,
+          "p95": 119.9,
+          "p99": 368.5,
+          "max": 1090.7
+        },
+        "quiz_timed": {
+          "count": 2809,
+          "avg": 56.9,
+          "p50": 37.2,
+          "p90": 92,
+          "p95": 120.5,
+          "p99": 490.6,
+          "max": 1052.5
+        },
+        "complete": {
+          "count": 4033,
+          "avg": 10,
+          "p50": 2.5,
+          "p90": 20.8,
+          "p95": 37.7,
+          "p99": 72.3,
+          "max": 2280
+        },
+        "uncomplete": {
+          "count": 1803,
+          "avg": 11.1,
+          "p50": 3,
+          "p90": 25.3,
+          "p95": 40.7,
+          "p99": 75.2,
+          "max": 977.6
+        },
+        "payment": {
+          "count": 2926,
+          "avg": 29.8,
+          "p50": 6.3,
+          "p90": 61.5,
+          "p95": 123.4,
+          "p99": 464.5,
+          "max": 1645.5
+        }
+      },
+      "writes": {
+        "new_quiz_attempts": 5721,
+        "expected_quiz_attempts": 5721,
+        "new_submitted": 5721,
+        "new_answer_rows": 57210,
+        "expected_answer_rows": 57210,
+        "new_payments": 2926,
+        "expected_payments": 2926,
+        "all_writes_saved": true
+      },
+      "database": {
+        "commits": 96592,
+        "rollbacks": 1,
+        "deadlocks": 0,
+        "cache_hit_pct": 100,
+        "temp_mb": 0,
+        "samples": 0,
+        "max_active_queries": 0,
+        "max_waiting_on_locks": 0,
+        "lock_wait_samples": 0
+      },
+      "machine": {
+        "samples": 28,
+        "machine_cpu_avg_pct": 82,
+        "machine_cpu_max_pct": 99,
+        "free_ram_min_mb": 1840,
+        "postgres_cpu_avg_pct_of_machine": 13,
+        "postgres_cpu_max_pct_of_machine": 23,
+        "postgres_ram_start_mb": 99,
+        "postgres_ram_end_mb": 178,
+        "postgres_ram_max_mb": 178,
+        "load_generator_cpu_avg_pct_of_machine": 6
+      }
+    }
+  ]
+}
