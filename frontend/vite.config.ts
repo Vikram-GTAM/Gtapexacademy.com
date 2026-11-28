@@ -3,7 +3,7 @@ import { appendFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 
-const STATIC_PAGES = ["/", "/courses", "/about", "/placements", "/book-demo", "/contact", "/refund-policy"];
+const STATIC_PAGES = ["/", "/courses", "/about", "/placements", "/book-demo", "/contact", "/refund-policy", "/privacy-policy", "/terms", "/delivery-policy", "/cookie-policy", "/disclaimer", "/grievance-redressal"];
 
 /** With VITE_SITE_URL set, the build adds a sitemap of every page and published course, and full sharing links. */
 function seoFiles(env: Record<string, string>): Plugin {

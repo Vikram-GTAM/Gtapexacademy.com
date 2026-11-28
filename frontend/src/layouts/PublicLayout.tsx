@@ -10,6 +10,8 @@ import { ThemeToggle } from "../components/ThemeToggle";
 import { useAuth } from "../context/AuthContext";
 import { useAsync } from "../hooks/useAsync";
 import { courseApi } from "../services";
+import { LEGAL_PAGES } from "../utils/legalPages";
+import { openCookieSettings } from "../utils/cookieConsent";
 import { cx, initials } from "../utils/format";
 
 const links = [{ to: "/about", label: "About" }, { to: "/placements", label: "Placements" }, { to: "/contact", label: "Contact" }];
@@ -77,7 +79,10 @@ export function Footer() {
         <div><h2 className="mb-3 text-sm font-semibold text-white">Platform</h2><ul className="space-y-2 text-sm"><li><Link className="hover:text-white" to="/courses">All courses</Link></li><li><Link className="hover:text-white" to="/about">About</Link></li><li><Link className="hover:text-white" to="/placements">Placements</Link></li><li><Link className="hover:text-white" to="/book-demo">Book a free demo</Link></li><li><Link className="hover:text-white" to="/contact">Contact us</Link></li><li><Link className="hover:text-white" to="/refund-policy">Refund terms</Link></li><li><Link className="hover:text-white" to="/register">Create account</Link></li><li><Link className="hover:text-white" to="/login">Log in</Link></li></ul></div>
         <div><h2 className="mb-3 text-sm font-semibold text-white">Learn</h2><ul className="space-y-2 text-sm"><li>Recorded classes</li><li>Live campaign clinics</li><li>Assignments & quizzes</li><li>Certificates</li></ul></div>
       </div>
-      <div className="border-t border-slate-200 py-5 text-center text-xs text-slate-500">© {new Date().getFullYear()} GTapex Academy. All rights reserved.</div>
+      <div className="border-t border-slate-200 px-4 py-5 text-center text-xs text-slate-500">
+        <nav aria-label="Legal" className="mb-3"><ul className="flex flex-wrap justify-center gap-x-5 gap-y-2">{LEGAL_PAGES.map((p) => <li key={p.to}><Link className="hover:text-white" to={p.to}>{p.label}</Link></li>)}<li><button type="button" className="hover:text-white" onClick={openCookieSettings}>Cookie settings</button></li></ul></nav>
+        © {new Date().getFullYear()} GTapex Academy. All rights reserved.
+      </div>
     </footer>
   );
 }

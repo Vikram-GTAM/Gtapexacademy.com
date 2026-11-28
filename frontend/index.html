@@ -13,7 +13,7 @@
     <script>
       // Apply the saved theme before first paint (no flash). Dark is the default; see src/hooks/useTheme.ts.
       try {
-        if (localStorage.getItem("theme") === "light") {
+        if ((localStorage.getItem("theme") || sessionStorage.getItem("theme")) === "light") {
           document.documentElement.dataset.theme = "light";
           document.querySelector('meta[name="theme-color"]').setAttribute("content", "#FFFFFF");
         }
@@ -23,13 +23,142 @@
     <link rel="icon" href="/favicon.ico?v=3" sizes="48x48" type="image/x-icon" />
     <link rel="icon" href="/icon.png?v=3" sizes="512x512" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-icon.png?v=3" sizes="180x180" type="image/png" />
+    <!-- Open the connection to the database API while the page loads; every page needs it and it is far away. -->
+    <link rel="preconnect" href="%VITE_SUPABASE_URL%" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+    <style>
+      /* Opening intro (not on reload): a black-and-white growth chart of the courses with small green accents, then a zoom
+         in from the middle. Plain CSS so it paints before any JavaScript loads. Only transform and opacity are animated in
+         the zoom, so the browser can run it on the graphics card. */
+      html.gt-intro-on, html.gt-intro-on body { overflow: hidden; }
+      #gt-intro { position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; color: #fff; background: radial-gradient(ellipse at 50% 50%, #161616 0%, #000 65%);
+        font: 700 12px/1.2 ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif; will-change: opacity; }
+      .gt-box { position: absolute; left: 50%; top: 50%; width: min(660px, 88vw); transform: translate(-50%, -50%); will-change: transform; }
+      .gt-brand { display: flex; justify-content: space-between; margin-bottom: 26px; font-size: 11px; letter-spacing: .32em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+      .gt-brand b { color: #00FF5B; }
+      .gt-chart { position: relative; aspect-ratio: 600 / 240; }
+      .gt-chart > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+      .gt-line { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+      .gt-node { position: absolute; transform: translate(-50%, -50%) scale(.3); opacity: 0; transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), opacity .2s; }
+      .gt-node.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      .gt-dot { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #000; border: 1.5px solid #fff; color: #fff; transition: border-color .3s, color .3s; }
+      .gt-dot svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .gt-node.now .gt-dot { border-color: #00FF5B; color: #00FF5B; }
+      .gt-tag { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 3px 8px; border-radius: 999px; font-size: 10px; letter-spacing: .06em;
+        color: rgba(255,255,255,.85); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.22); }
+      .gt-node.up .gt-tag { bottom: 38px; } .gt-node.down .gt-tag { top: 38px; }
+      .gt-node.cap .gt-dot { width: 48px; height: 48px; background: #fff; color: #000; border: 0; box-shadow: 0 0 0 4px rgba(0,255,91,.35); }
+      .gt-node.cap .gt-dot svg { width: 24px; height: 24px; }
+      .gt-node.cap .gt-tag { top: 50%; bottom: auto; left: auto; right: 62px; transform: translateY(-50%); color: #000; background: #fff; border-color: #00FF5B; }
+      .gt-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 26px; font-size: 13px; color: rgba(255,255,255,.75); }
+      .gt-meta span:last-child { color: #00FF5B; font-variant-numeric: tabular-nums; letter-spacing: .1em; white-space: nowrap; }
+      @media (max-width: 560px) { .gt-tag { display: none; } .gt-node.cap .gt-tag { display: block; } .gt-dot { width: 24px; height: 24px; } .gt-dot svg { width: 12px; height: 12px; } }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <div id="gt-intro" aria-hidden="true">
+      <div class="gt-box" id="gt-graph">
+        <div class="gt-brand"><span>GTapex <b>Academy</b></span><span>Hyderabad</span></div>
+        <div class="gt-chart" id="gt-chart">
+          <svg viewBox="0 0 600 240" preserveAspectRatio="none">
+            <defs><linearGradient id="gt-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
+              <clipPath id="gt-clip"><rect id="gt-clip-rect" x="0" y="-60" width="0" height="320" /></clipPath></defs>
+            <g stroke="rgba(255,255,255,.07)"><path d="M0 60H600M0 120H600M0 180H600M0 240H600" /></g>
+            <path id="gt-area-path" fill="url(#gt-area)" clip-path="url(#gt-clip)" />
+            <path id="gt-line" class="gt-line" pathLength="100" />
+            <circle id="gt-tip" r="4.5" cx="0" cy="232" fill="#00FF5B" />
+          </svg>
+        </div>
+        <div class="gt-meta"><span id="gt-course">Starting your classroom</span><span id="gt-growth">+000%</span></div>
+      </div>
+    </div>
+    <script>
+      // Opening the site: a growth chart climbs through the courses, then zooms in from the middle while the black fades to
+      // the site. Not shown on reload, nor to people who asked for reduced motion. Takes about 3 seconds; waits for the app to
+      // render, up to 4 s.
+      (function () {
+        var el = document.getElementById("gt-intro");
+        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        var reload = nav ? nav.type === "reload" : performance.navigation && performance.navigation.type === 1;
+        if (reload || matchMedia("(prefers-reduced-motion: reduce)").matches) { el.remove(); return; }
+        document.documentElement.classList.add("gt-intro-on");
+        var $ = function (id) { return document.getElementById(id); };
+        var I = {
+          mega: '<path d="m3 11 18-5v12L3 14z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+          search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+          heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+          globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+          play: '<path d="M8 5v14l11-7z"/>',
+          pen: '<path d="m12 19 7-7 3 3-7 7z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="m2 2 7.6 7.6"/><circle cx="11" cy="11" r="2"/>',
+          chart: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+          rocket: '<path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/>',
+          cap: '<path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>'
+        };
+        // [x, y, icon, short label, long label]: the curve climbs through every course to the placement programme.
+        var P = [[0, 232], [40, 214, "mega", "Digital Marketing", "Digital Marketing Professional"], [105, 188, "search", "SEO & AI Search", "SEO & AI Search Optimization"],
+          [170, 196, "heart", "Social Media", "Social Media & Content Marketing"], [235, 160, "globe", "Websites", "Website & Landing Marketing"],
+          [300, 168, "play", "Video Editing", "Video Editing"], [365, 126, "pen", "Graphic Design", "Graphic Designer"],
+          [430, 112, "chart", "Analytics & AI", "Marketing Analytics & AI"], [495, 74, "rocket", "Entrepreneurship", "Entrepreneurship Programme"],
+          [570, 22, "cap", "100% Placement", "100% Placement Programme"]];
+        var chart = $("gt-chart"), line = $("gt-line"), clip = $("gt-clip-rect"), tip = $("gt-tip");
+        var d = "M" + P.map(function (p) { return p[0] + " " + p[1]; }).join(" L");
+        line.setAttribute("d", d);
+        $("gt-area-path").setAttribute("d", d + " L570 240 L0 240 Z");
+        var total = 0;
+        P[0].at = 0;
+        for (var i = 1; i < P.length; i++) { total += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); P[i].at = total; }
+        var nodes = P.slice(1).map(function (p, i) {
+          var n = document.createElement("div");
+          n.className = "gt-node " + (p[2] === "cap" ? "cap" : i % 2 ? "down" : "up");
+          n.style.left = (p[0] / 6) + "%"; n.style.top = (p[1] / 2.4) + "%";
+          n.innerHTML = '<div class="gt-dot"><svg viewBox="0 0 24 24">' + I[p[2]] + '</svg></div><span class="gt-tag">' + p[3] + "</span>";
+          chart.appendChild(n);
+          return { el: n, at: p.at / total * 100, name: p[4] };
+        });
+        // Point on the line at a given share of its length (the green tip, and the edge of the shaded area).
+        function at(pct) {
+          var want = total * pct / 100;
+          for (var i = 1; i < P.length; i++) if (P[i].at >= want) {
+            var f = (want - P[i - 1].at) / (P[i].at - P[i - 1].at);
+            return [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * f, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * f];
+          }
+          return [570, 22];
+        }
+
+        var root = $("root"), start = performance.now(), shown = 0, FILL = 2100, MAX = 4000, last = null;
+        function frame(now) {
+          var t = now - start, ready = root.childElementCount > 0 && document.readyState === "complete";
+          // 2.1 s to draw the chart, then 0.18 s pause and 0.7 s zoom: about 3 s. A slow load holds at 95% until the app is ready.
+          var k = Math.min(1, t / FILL), eased = 100 * (1 - (1 - k) * (1 - k));
+          shown = ready || t > MAX ? eased : Math.min(eased, 95);
+          var pt = at(shown);
+          line.style.strokeDashoffset = 100 - shown;
+          clip.setAttribute("width", pt[0]); tip.setAttribute("cx", pt[0]); tip.setAttribute("cy", pt[1]);
+          var current = null;
+          nodes.forEach(function (n) { if (shown >= n.at - 0.3) { n.el.classList.add("on"); current = n; } });
+          if (current !== last) { if (last) last.el.classList.remove("now"); if (current) current.el.classList.add("now"); last = current; }
+          $("gt-course").textContent = shown >= 100 ? "Welcome to GTapex Academy" : current ? current.name : "Starting your classroom";
+          $("gt-growth").textContent = "+" + ("00" + Math.round(shown)).slice(-3) + "%";
+          if (shown < 100) return requestAnimationFrame(frame);
+          tip.remove();
+          setTimeout(zoomIn, 180);
+        }
+        // Zoom in from the middle while the black fades out to the site. Web Animations on transform and opacity only, so
+        // it runs on the graphics card without per-frame JavaScript.
+        function zoomIn() {
+          var dur = 700;
+          $("gt-graph").animate([{ transform: "translate(-50%, -50%) scale(1)" }, { transform: "translate(-50%, -50%) scale(7)" }],
+            { duration: dur, easing: "cubic-bezier(.55, 0, .85, .35)", fill: "forwards" });
+          var fade = el.animate([{ opacity: 1 }, { opacity: 1, offset: .3 }, { opacity: 0 }], { duration: dur, easing: "ease-in", fill: "forwards" });
+          fade.onfinish = function () { document.documentElement.classList.remove("gt-intro-on"); el.remove(); };
+        }
+        requestAnimationFrame(frame);
+      })();
+    </script>
     <noscript>GTapex Academy needs JavaScript turned on to show this page.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -137,7 +137,7 @@ export default function AdminContent() {
           {lForm.video_source === "url" ? (
             <Input label="Video URL" type="url" placeholder="https://… (MP4, YouTube or Vimeo link)" value={lForm.video_url ?? ""} onChange={(e) => setLForm({ ...lForm, video_url: e.target.value || null })} hint="Paste a direct video, YouTube, or Vimeo link." />
           ) : (
-            <FileUploader label="Upload video" accept="video/mp4,video/webm,video/quicktime" maxMB={500} onUpload={async (f) => { const u = (await adminApi.upload("video", f)).url; setLForm((x) => ({ ...x, video_url: u })); return u; }} value={isUploadedVideo(lForm.video_url) ? lForm.video_url : null} onChange={(u) => u === null && setLForm((x) => ({ ...x, video_url: null }))} />
+            <FileUploader label="Upload video" accept="video/mp4,video/webm,video/quicktime" maxMB={50} hint="Max 50 MB (Supabase storage limit). For longer videos, upload to YouTube or Vimeo and use a video URL." onUpload={async (f) => { const u = (await adminApi.upload("video", f)).url; setLForm((x) => ({ ...x, video_url: u })); return u; }} value={isUploadedVideo(lForm.video_url) ? lForm.video_url : null} onChange={(u) => u === null && setLForm((x) => ({ ...x, video_url: null }))} />
           )}
           <Input label="Duration (minutes)" type="number" min={0} value={lForm.minutes} onChange={(e) => setLForm({ ...lForm, minutes: e.target.value })} />
           <Checkbox label="Free preview" hint="Anyone can watch this lesson without enrolling" checked={lForm.is_free_preview} onChange={(v) => setLForm({ ...lForm, is_free_preview: v })} />

@@ -20,10 +20,8 @@ export default function Courses() {
   useEffect(() => { if ((params.get("search") ?? "") !== debounced) set("search", debounced); /* eslint-disable-next-line */ }, [debounced]);
 
   const cats = useAsync(() => courseApi.categories());
-  const { data, loading, error, reloadWithSpinner } = useAsync(
-    () => courseApi.list({ search: params.get("search") || undefined, category: category || undefined, sort, page, page_size: 9 }),
-    [params.toString()],
-  );
+  const query = { search: params.get("search") || undefined, category: category || undefined, sort, page, page_size: 9 };
+  const { data, loading, error, reloadWithSpinner } = useAsync(() => courseApi.list(query), [params.toString()], () => courseApi.lastList(query));
   const clear = () => { setSearch(""); setParams({}, { replace: true }); };
   const hasFilters = !!(debounced || category);
 

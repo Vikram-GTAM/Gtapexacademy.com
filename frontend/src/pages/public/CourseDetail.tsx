@@ -83,7 +83,7 @@ export default function CourseDetail() {
   const toast = useToast();
   const nav = useNavigate();
   const loc = useLocation();
-  const { data: c, loading, error, reload } = useAsync(() => courseApi.get(id), [id, user?.id]);
+  const { data: c, loading, error, reload } = useAsync(() => courseApi.get(id, user?.id), [id, user?.id], () => courseApi.lastGet(id, user?.id));
   const [busy, setBusy] = useState<LearningMode | null>(null);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   usePageMeta(c ? courseMeta(c) : null);
@@ -166,7 +166,7 @@ export default function CourseDetail() {
               ? !isAdmin && <LinkButton to="/contact" variant="outline" size="lg" className="w-full">Contact us</LinkButton>
               : (isAdmin || c.is_enrolled) && !c.offline_only ? null : action("offline")} />
         </div>
-        <p className="mt-4 text-sm text-slate-500">Before you pay, read our <Link to="/refund-policy" className="font-medium text-brand-600 hover:underline">refund terms</Link>.</p>
+        <p className="mt-4 text-sm text-slate-500">Before you pay, read our <Link to="/refund-policy" className="font-medium text-brand-600 hover:underline">refund terms</Link> and <Link to="/terms" className="font-medium text-brand-600 hover:underline">terms &amp; conditions</Link>.</p>
       </section>
 
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-3 lg:px-8">

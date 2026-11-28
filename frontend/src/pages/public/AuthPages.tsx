@@ -101,6 +101,7 @@ export function Register() {
         <Input label="Full name" autoComplete="name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} error={errs.name} icon={<UserIcon className="h-4 w-4" />} placeholder="Jane Doe" />
         <Input label="Email" type="email" autoComplete="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} error={errs.email} icon={<Mail className="h-4 w-4" />} placeholder="you@example.com" />
         <Input label="Password" type="password" autoComplete="new-password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} error={errs.password} hint="At least 8 characters, with letters and numbers." icon={<Lock className="h-4 w-4" />} />
+        <p className="text-xs text-slate-500">By creating an account you agree to our <Link to="/terms" className="font-medium text-brand-600 hover:underline">terms</Link> and <Link to="/privacy-policy" className="font-medium text-brand-600 hover:underline">privacy policy</Link>.</p>
         <Button type="submit" size="lg" className="w-full" loading={busy}>Create account</Button>
       </form>
       )}

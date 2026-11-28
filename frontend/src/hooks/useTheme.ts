@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { preferenceStore } from "../utils/cookieConsent";
 
 export type Theme = "dark" | "light";
 
@@ -12,7 +13,8 @@ const read = (): Theme => (document.documentElement.dataset.theme === "light" ? 
 export function setTheme(t: Theme) {
   document.documentElement.dataset.theme = t;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", META_COLOR[t]);
-  try { localStorage.setItem(KEY, t); } catch { /* storage unavailable (private mode) — theme still applies for this visit */ }
+  // Kept across visits only if cookies were accepted; otherwise until the browser closes.
+  try { preferenceStore().setItem(KEY, t); } catch { /* storage unavailable (private mode) — theme still applies for this visit */ }
   listeners.forEach((l) => l());
 }
 

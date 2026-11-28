@@ -133,13 +133,44 @@ const listCourses = (q: CourseQuery) => rpc<Page<CourseCard>>("list_courses", {
   p_search: q.search, p_category: q.category, p_difficulty: q.difficulty, p_sort: q.sort, p_free_only: q.free_only, p_page: q.page, p_page_size: q.page_size,
 });
 
+// Course pages show the last answer straight away (see useAsync's `seed`) while a fresh one loads; identical requests made at
+// the same time share one network call. The API is far away (each call is a long round trip), so this is what makes going
+// back and forth between the catalogue and courses instant.
+const lastAnswer = new Map<string, unknown>();
+const inFlight = new Map<string, Promise<unknown>>();
+function fresh<T>(key: string, load: () => Promise<T>): Promise<T> {
+  let p = inFlight.get(key) as Promise<T> | undefined;
+  if (!p) {
+    p = load().then((v) => { lastAnswer.set(key, v); return v; }).finally(() => inFlight.delete(key));
+    inFlight.set(key, p);
+  }
+  return p;
+}
+const listKey = (q: CourseQuery) => "list:" + JSON.stringify(q);
+const courseKey = (id: string, userId = "") => `course:${id}:${userId}`;
+/** Forget a course's saved page after enrolling or paying, so it never shows the old "Buy now" state. */
+const forgetCourse = (id: string) => { for (const k of lastAnswer.keys()) if (k.startsWith(`course:${id}:`)) lastAnswer.delete(k); };
+
 export const courseApi = {
   /** Every published course, newest first, shared by the home page and Krish. */
-  catalog: sharedForAMinute(() => listCourses({ sort: "newest", page_size: 60 })),
-  list: listCourses,
+  catalog: sharedForAMinute(() => listCourses({ sort: "newest", page_size: 60 }).then((r) => { lastAnswer.set("catalog", r); return r; })),
+  list: (q: CourseQuery) => fresh(listKey(q), () => listCourses(q)),
+  /** The last answer for this exact list, or, for a newest-first list with no search (all courses or one category, as the
+   *  Courses menu opens), a page cut from the catalogue already loaded (it holds every published course when there are at
+   *  most 60). Same filter as list_courses: exact category match, newest first. */
+  lastList: (q: CourseQuery): Page<CourseCard> | undefined => {
+    const saved = lastAnswer.get(listKey(q)) as Page<CourseCard> | undefined;
+    const all = lastAnswer.get("catalog") as Page<CourseCard> | undefined;
+    if (saved || !all || q.search || (q.sort ?? "newest") !== "newest" || all.total > all.items.length) return saved;
+    const matches = q.category ? all.items.filter((c) => c.category === q.category) : all.items;
+    const size = q.page_size ?? 12, page = q.page ?? 1;
+    return { items: matches.slice((page - 1) * size, page * size), total: matches.length, page, page_size: size, pages: Math.ceil(matches.length / size) };
+  },
   categories: sharedForAMinute(() => rpc<{ name: string; count: number }[]>("course_categories")),
-  get: (id: string) => rpc<CourseDetail>("get_course", { p_course_id: id }),
-  enroll: (id: string) => rpc<{ message: string }>("enroll_free_course", { p_course_id: id }),
+  /** userId only keys the saved answer: the page differs per student (enrolled or not). */
+  get: (id: string, userId?: string) => fresh(courseKey(id, userId), () => rpc<CourseDetail>("get_course", { p_course_id: id })),
+  lastGet: (id: string, userId?: string) => lastAnswer.get(courseKey(id, userId)) as CourseDetail | undefined,
+  enroll: (id: string) => { forgetCourse(id); return rpc<{ message: string }>("enroll_free_course", { p_course_id: id }); },
   learning: (id: string) => rpc<LearningData>("course_lessons", { p_course_id: id }),
 };
 
@@ -200,7 +231,7 @@ export const paymentApi = {
   createOrder: (course_id: string, learning_mode: "online" | "offline") =>
     invokePayments<{ order_id: string; amount: number; currency: string; key_id: string; course_title: string }>({ action: "create-order", course_id, learning_mode }),
   verify: (b: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) =>
-    invokePayments<{ status: string; course_id: string }>({ action: "verify", ...b }),
+    invokePayments<{ status: string; course_id: string }>({ action: "verify", ...b }).then((r) => { forgetCourse(r.course_id); return r; }),
   failed: (orderId: string) => rpc<{ status: string }>("mark_payment_failed", { p_order_id: orderId }),
 };
 

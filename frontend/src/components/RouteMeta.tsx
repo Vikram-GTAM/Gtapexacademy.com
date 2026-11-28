@@ -9,6 +9,12 @@ const PUBLIC_PAGES: Record<string, PageMeta> = {
   "/book-demo": { title: `Book a Free Demo | ${SITE_NAME}`, description: "Book a free, no-commitment demo with GTapex Academy to see the course content and ask about the syllabus and fees." },
   "/contact": { title: `Contact Us | ${SITE_NAME}`, description: "Call, WhatsApp or email GTapex Academy, or visit our office in Madhapur, Hyderabad." },
   "/refund-policy": { title: `Refund Terms | ${SITE_NAME}`, description: "When you can get your money back from GTapex Academy, and how to ask for it." },
+  "/privacy-policy": { title: `Privacy Policy | ${SITE_NAME}`, description: "What personal data GTapex Academy collects, why, who it is shared with, and your rights under Indian law." },
+  "/terms": { title: `Terms & Conditions | ${SITE_NAME}`, description: "The terms for using the GTapex Academy website and joining our online and classroom courses." },
+  "/delivery-policy": { title: `Delivery Policy | ${SITE_NAME}`, description: "How GTapex Academy delivers online courses, classroom seats and certificates after you pay." },
+  "/cookie-policy": { title: `Cookie Policy | ${SITE_NAME}`, description: "The only cookies GTapex Academy uses are the ones the site needs to work. No tracking or advertising." },
+  "/disclaimer": { title: `Disclaimer | ${SITE_NAME}`, description: "What GTapex Academy courses, placement assistance and certificates can and cannot promise." },
+  "/grievance-redressal": { title: `Grievance Redressal | ${SITE_NAME}`, description: "How to raise a complaint with GTapex Academy, who handles it, and how quickly we respond." },
 };
 
 const HOME: PageMeta = {

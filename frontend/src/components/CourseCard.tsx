@@ -1,13 +1,21 @@
 import { BookOpen, CalendarDays, Clock, GraduationCap, Users } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { courseApi } from "../services";
 import { assetUrl } from "../services/api";
 import type { CourseCard as C } from "../types";
 import { formatDuration } from "../utils/format";
 import { CourseThumb } from "./Brand";
 
 export function CourseCard({ course }: { course: C }) {
+  const { user } = useAuth();
+  // Start loading the course page when the pointer or finger lands on the card, so it is usually ready by the click.
+  const warm = () => {
+    void import("../pages/public/CourseDetail");
+    if (!courseApi.lastGet(course.id, user?.id)) courseApi.get(course.id, user?.id).catch(() => undefined);
+  };
   return (
-    <Link to={`/courses/${course.id}`} className="glass glass-hover group flex flex-col overflow-hidden rounded-2xl transition duration-200 hover:-translate-y-1">
+    <Link to={`/courses/${course.id}`} onMouseEnter={warm} onFocus={warm} onTouchStart={warm} className="glass glass-hover group flex flex-col overflow-hidden rounded-2xl transition duration-200 hover:-translate-y-1">
       <CourseThumb title={course.title} src={assetUrl(course.thumbnail_url)} category={course.category} className="h-40 w-full transition duration-300 group-hover:scale-[1.02]" />
       <div className="flex flex-1 flex-col p-4">
         <span className="mb-2 text-xs font-medium text-slate-400">{course.category}</span>

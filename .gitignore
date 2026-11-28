@@ -17,3 +17,7 @@ backups/
 
 # Load-test raw logs (large, regenerated on every run)
 load-tests/reports/raw/
+# End-to-end test suite and its results stay on this computer.
+e2e/
+# Supabase CLI working files.
+supabase/.temp/

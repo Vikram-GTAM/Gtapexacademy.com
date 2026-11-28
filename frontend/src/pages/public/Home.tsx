@@ -40,7 +40,7 @@ function Section({ title, subtitle, action, children }: { title: string; subtitl
 
 /** Courses shown under "Popular right now", in this order. */
 const founders = [
-  { name: "Krishna", role: "Managing Director & CEO", photo: "/founders/krishna.webp" },
+  { name: "Krishna Dev Kola", role: "Managing Director & CEO", photo: "/founders/krishna.webp" },
   { name: "Vamsi Girijala", role: "Managing Director & COO", photo: "/founders/vamsi-girijala.webp" },
 ];
 

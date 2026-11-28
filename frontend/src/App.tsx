@@ -1,11 +1,13 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { RouteMeta } from "./components/RouteMeta";
 import { ScrollToTop } from "./components/ScrollToTop";
+import { CookieNotice } from "./components/CookieNotice";
 import { GuestRoute, ProtectedRoute } from "./components/ProtectedRoute";
 import { PageLoader } from "./components/ui";
 import { AuthProvider } from "./context/AuthContext";
+import { courseApi } from "./services";
 import { ToastProvider } from "./context/ToastContext";
 import { AdminLayout } from "./layouts/AdminLayout";
 import { PublicLayout } from "./layouts/PublicLayout";
@@ -23,6 +25,12 @@ const Courses = l(() => import("./pages/public/Courses"));
 const NotFound = l(() => import("./pages/public/NotFound"));
 const Placements = l(() => import("./pages/public/Placements"));
 const RefundPolicy = l(() => import("./pages/public/RefundPolicy"));
+const PrivacyPolicy = lazy(() => import("./pages/public/Legal").then((m) => ({ default: m.PrivacyPolicy })));
+const Terms = lazy(() => import("./pages/public/Legal").then((m) => ({ default: m.Terms })));
+const DeliveryPolicy = lazy(() => import("./pages/public/Legal").then((m) => ({ default: m.DeliveryPolicy })));
+const CookiePolicy = lazy(() => import("./pages/public/Legal").then((m) => ({ default: m.CookiePolicy })));
+const Disclaimer = lazy(() => import("./pages/public/Legal").then((m) => ({ default: m.Disclaimer })));
+const Grievance = lazy(() => import("./pages/public/Legal").then((m) => ({ default: m.Grievance })));
 const Login = lazy(() => import("./pages/public/AuthPages").then((m) => ({ default: m.Login })));
 const Register = lazy(() => import("./pages/public/AuthPages").then((m) => ({ default: m.Register })));
 const ForgotPassword = lazy(() => import("./pages/public/AuthPages").then((m) => ({ default: m.ForgotPassword })));
@@ -62,6 +70,12 @@ function SafeRoutes({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  // Once the first page is up, fetch the course list and the course pages' code in the background, so browsing courses
+  // (including from the Courses menu, on any page) doesn't wait for them.
+  useEffect(() => {
+    const later = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 1500));
+    later(() => { void import("./pages/public/Courses"); void import("./pages/public/CourseDetail"); courseApi.catalog().catch(() => undefined); });
+  }, []);
   return (
     <BrowserRouter>
       <ToastProvider>
@@ -79,6 +93,12 @@ export default function App() {
                 <Route path="book-demo" element={<BookDemo />} />
                 <Route path="contact" element={<Contact />} />
                 <Route path="refund-policy" element={<RefundPolicy />} />
+                <Route path="privacy-policy" element={<PrivacyPolicy />} />
+                <Route path="terms" element={<Terms />} />
+                <Route path="delivery-policy" element={<DeliveryPolicy />} />
+                <Route path="cookie-policy" element={<CookiePolicy />} />
+                <Route path="disclaimer" element={<Disclaimer />} />
+                <Route path="grievance-redressal" element={<Grievance />} />
                 <Route path="courses/:id" element={<CourseDetail />} />
                 <Route element={<GuestRoute />}>
                   <Route path="login" element={<Login />} />
@@ -131,6 +151,7 @@ export default function App() {
           </Suspense>
           </SafeRoutes>
           <ErrorBoundary resetKey="krish"><Suspense fallback={null}><Krish /></Suspense></ErrorBoundary>
+          <CookieNotice />
         </AuthProvider>
       </ToastProvider>
     </BrowserRouter>

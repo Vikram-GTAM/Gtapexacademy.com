@@ -19,6 +19,8 @@ export function toApiError(err: unknown): ApiError {
   if (/failed to fetch|networkerror|fetch failed|load failed/i.test(msg)) return new ApiError(OFFLINE, "network");
   // 42501 = the database refused the call outright: the session has expired or this account cannot use it.
   if (e.code === "42501" || e.code === "PGRST301") return new ApiError("Your session has expired. Please log in again.", "unauthorized");
+  // 22P02 on a uuid = a mistyped or broken link (/courses/abc); say so instead of showing the database's wording.
+  if (e.code === "22P02" && /uuid/i.test(msg)) return new ApiError("Not found. The link may be wrong or out of date.", "not_found");
   return new ApiError(msg || "Something went wrong. Please try again.", e.hint || (typeof e.code === "string" ? e.code : undefined));
 }
 
