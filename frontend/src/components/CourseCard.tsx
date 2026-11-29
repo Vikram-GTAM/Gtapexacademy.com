@@ -1,5 +1,5 @@
 import { BookOpen, CalendarDays, Clock, GraduationCap, Users } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import { courseApi } from "../services";
 import { assetUrl } from "../services/api";

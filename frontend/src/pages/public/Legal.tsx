@@ -2,7 +2,7 @@
 // Contact details come from utils/contactInfo so every page stays in step with the Contact page.
 // shortcut: written for an Indian ed-tech business in plain English, not reviewed by a lawyer; have one check it before relying on it.
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { ADDRESS, EMAIL, HOURS, PHONE, PHONE_LINK } from "../../utils/contactInfo";
 import { LEGAL_PAGES } from "../../utils/legalPages";
 import { openCookieSettings } from "../../utils/cookieConsent";

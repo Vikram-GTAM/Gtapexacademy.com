@@ -1,6 +1,6 @@
 import { CalendarCheck, CheckCircle2, Clock, MessageCircle, Video } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
 import { Button, Input, LinkButton, Select, Textarea } from "../../components/ui";
 import { useToast } from "../../context/ToastContext";
 import { useAsync } from "../../hooks/useAsync";

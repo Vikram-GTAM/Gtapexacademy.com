@@ -1,6 +1,6 @@
 import { ClipboardCheck, Download, Search } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
 import { Badge, Button, EmptyState, ErrorState, Input, Modal, PageHeader, Pagination, Select, Table, Textarea } from "../../components/ui";
 import { useToast } from "../../context/ToastContext";
 import { useAsync } from "../../hooks/useAsync";

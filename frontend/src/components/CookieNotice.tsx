@@ -1,6 +1,6 @@
 import { Cookie } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { getConsent, OPEN_SETTINGS, setConsent, type Consent } from "../utils/cookieConsent";
 
 /** Asks once whether the site may remember preferences. Sign-in and security storage stay on either way (essential). */

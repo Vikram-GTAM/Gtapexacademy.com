@@ -1,5 +1,5 @@
 import { Clock, HelpCircle, ListChecks, Trophy } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { Badge, Card, EmptyState, ErrorState, LinkButton, PageHeader, Skeleton } from "../../components/ui";
 import { useAsync } from "../../hooks/useAsync";
 import { quizApi } from "../../services";

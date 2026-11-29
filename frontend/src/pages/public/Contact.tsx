@@ -1,4 +1,5 @@
-import { CheckCircle2, Clock, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Send, Twitter, Youtube } from "lucide-react";
+import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { InstagramIcon, LinkedinIcon, XIcon, YoutubeIcon } from "../../components/BrandIcons";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Button, Input, LinkButton, Textarea } from "../../components/ui";
 import { useToast } from "../../context/ToastContext";
@@ -9,10 +10,10 @@ import { ADDRESS, EMAIL, HOURS, MAP_LINK, PHONE, PHONE_LINK, WHATSAPP_LINK } fro
 const MAP_EMBED = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS)}&z=15&output=embed`;
 
 const socials = [
-  { href: "https://www.instagram.com/gt_apexmarketing/", label: "Instagram", icon: <Instagram className="h-5 w-5" /> },
-  { href: "https://www.linkedin.com/company/gt-marketing-garage/", label: "LinkedIn", icon: <Linkedin className="h-5 w-5" /> },
-  { href: "https://www.youtube.com/@gtapexmarketing", label: "YouTube", icon: <Youtube className="h-5 w-5" /> },
-  { href: "https://x.com/gtapexmarketing", label: "X", icon: <Twitter className="h-5 w-5" /> },
+  { href: "https://www.instagram.com/gt_apexmarketing/", label: "Instagram", icon: <InstagramIcon className="h-5 w-5" /> },
+  { href: "https://www.linkedin.com/company/gt-marketing-garage/", label: "LinkedIn", icon: <LinkedinIcon className="h-5 w-5" /> },
+  { href: "https://www.youtube.com/@gtapexmarketing", label: "YouTube", icon: <YoutubeIcon className="h-5 w-5" /> },
+  { href: "https://x.com/gtapexmarketing", label: "X", icon: <XIcon className="h-5 w-5" /> },
 ];
 
 function InfoCard({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {

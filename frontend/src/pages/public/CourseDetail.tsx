@@ -1,6 +1,6 @@
 import { ArrowRight, BookOpen, CalendarDays, CheckCircle2, ChevronDown, Clock, GraduationCap, Lock, MonitorPlay, PlayCircle, ShieldCheck, Users } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { CourseVisual } from "../../components/CourseVisual";
 import { Badge, Button, Card, ErrorState, LinkButton, Skeleton } from "../../components/ui";
 import { useAuth } from "../../context/AuthContext";

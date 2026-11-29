@@ -1,6 +1,6 @@
 import { Award, BookOpen } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { CourseThumb } from "../../components/Brand";
 import { Badge, Card, CardSkeleton, EmptyState, ErrorState, LinkButton, PageHeader, ProgressBar, Tabs } from "../../components/ui";
 import { useAsync } from "../../hooks/useAsync";

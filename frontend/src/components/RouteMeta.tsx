@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 import { organizationJsonLd, setPageMeta, SITE_NAME, type PageMeta } from "../utils/seo";
 
 const PUBLIC_PAGES: Record<string, PageMeta> = {

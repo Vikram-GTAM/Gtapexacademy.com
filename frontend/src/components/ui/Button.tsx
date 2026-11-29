@@ -1,5 +1,5 @@
 import { Loader2 } from "lucide-react";
-import { Link, type LinkProps } from "react-router-dom";
+import { Link, type LinkProps } from "react-router";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cx } from "../../utils/format";
 

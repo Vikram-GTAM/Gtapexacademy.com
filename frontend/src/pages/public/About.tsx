@@ -1,5 +1,5 @@
 import { ArrowRight, Award, BookOpenCheck, Bot, Briefcase, Target, Users, Video } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { LinkButton } from "../../components/ui";
 
 const pillars = [

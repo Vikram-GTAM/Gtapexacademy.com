@@ -48,8 +48,9 @@ export default defineConfig(({ mode }) => {
         output: {
           // Rarely changing libraries get their own files, so returning visitors keep them cached after each update.
           manualChunks(id) {
-            if (/node_modules\/(react|react-dom|react-router|react-router-dom|@remix-run|scheduler)\//.test(id)) return "react";
+            if (/node_modules\/(react|react-dom|react-router|scheduler)\//.test(id)) return "react";
             if (/node_modules\/@supabase\//.test(id)) return "supabase";
+            if (/node_modules\/lucide-react\//.test(id)) return "icons";
           },
         },
       },

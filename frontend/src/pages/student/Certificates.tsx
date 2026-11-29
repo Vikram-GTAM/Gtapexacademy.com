@@ -1,6 +1,6 @@
 import { Award, Download } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { Button, Card, EmptyState, ErrorState, PageHeader, Skeleton } from "../../components/ui";
 import { useToast } from "../../context/ToastContext";
 import { useAsync } from "../../hooks/useAsync";

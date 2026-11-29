@@ -1,10 +1,11 @@
-import { ArrowRight, Briefcase, FileText, Handshake, Linkedin, Mic, Presentation, Rocket } from "lucide-react";
+import { ArrowRight, Briefcase, FileText, Handshake, Mic, Presentation, Rocket } from "lucide-react";
+import { LinkedinIcon } from "../../components/BrandIcons";
 import { LinkButton } from "../../components/ui";
 
 const support = [
   { icon: <FileText className="h-6 w-6" />, title: "Resume & portfolio review", text: "Turn your course assignments and campaign work into a resume and portfolio that employers want to see." },
   { icon: <Mic className="h-6 w-6" />, title: "Mock interviews", text: "Practise with realistic interview rounds and get specific feedback before the real thing." },
-  { icon: <Linkedin className="h-6 w-6" />, title: "LinkedIn & personal branding", text: "Set up a profile that gets found by recruiters and agencies hiring marketers." },
+  { icon: <LinkedinIcon className="h-6 w-6" />, title: "LinkedIn & personal branding", text: "Set up a profile that gets found by recruiters and agencies hiring marketers." },
   { icon: <Handshake className="h-6 w-6" />, title: "Job referrals", text: "Eligible students are introduced to hiring partners and openings as they come up." },
   { icon: <Presentation className="h-6 w-6" />, title: "Live project exposure", text: "Work on real campaign briefs so you can talk about results, not just concepts." },
   { icon: <Rocket className="h-6 w-6" />, title: "Freelance start-up guidance", text: "Prefer to work for yourself? Learn how to find and pitch your first clients." },

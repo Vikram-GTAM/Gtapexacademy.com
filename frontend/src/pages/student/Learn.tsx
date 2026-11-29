@@ -1,6 +1,6 @@
 import { Award, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Circle, Download, FileText, HelpCircle, ListVideo, Menu, PlayCircle, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { Logo } from "../../components/Brand";
 import { AssignmentRow, LiveClassCard } from "../../components/Cards";
 import { ThemeToggle } from "../../components/ThemeToggle";

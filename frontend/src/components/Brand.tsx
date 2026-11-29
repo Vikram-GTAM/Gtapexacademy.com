@@ -1,5 +1,5 @@
 import { TrendingUp } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { cx } from "../utils/format";
 
 /** `compact` is for the sidebar, where the logo shares its row with the Admin label. */

@@ -1,6 +1,6 @@
 import { Globe, LogOut, Menu, User, X } from "lucide-react";
 import { Suspense, useEffect, useState, type ReactNode } from "react";
-import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { Logo } from "../components/Brand";
 import { NotificationBell } from "../components/NotificationBell";
 import { ThemeToggle } from "../components/ThemeToggle";

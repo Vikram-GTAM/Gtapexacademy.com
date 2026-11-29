@@ -1,6 +1,6 @@
 import { AlertTriangle, ArrowLeft, CheckCircle2, Download, Paperclip } from "lucide-react";
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import { Badge, Button, Card, ErrorState, FileUploader, PageLoader, Textarea } from "../../components/ui";
 import { assignmentState } from "../../components/Cards";
 import { useToast } from "../../context/ToastContext";

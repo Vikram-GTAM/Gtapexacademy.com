@@ -1,6 +1,6 @@
 import { ArrowRight, Award, BarChart3, Bot, CalendarClock, CalendarDays, ClipboardCheck, GraduationCap, Megaphone, PenLine, PlayCircle, Rocket, Search, Target, TrendingUp, Video } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router";
 import { CourseCard } from "../../components/CourseCard";
 import { CardSkeleton, ErrorState, LinkButton } from "../../components/ui";
 import { useAsync } from "../../hooks/useAsync";

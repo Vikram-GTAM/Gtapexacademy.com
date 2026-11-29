@@ -1,6 +1,6 @@
 import { ArrowUp, X } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router";
 import { contactApi, courseApi } from "../services";
 import type { CourseCard } from "../types";
 import { cx } from "../utils/format";
@@ -72,7 +72,7 @@ export function Krish() {
   const enquiry = useRef<Enquiry>(EMPTY_ENQUIRY);
   const courses = useRef<CourseCard[] | null>(null);
   const loading = useRef<Promise<void> | null>(null);
-  const lastCourseId = useRef<string | undefined>();
+  const lastCourseId = useRef<string | undefined>(undefined);
   const nextId = useRef(0);
   const wasOpen = useRef(false);
   const launcher = useRef<HTMLButtonElement>(null);

@@ -1,5 +1,5 @@
 import { CalendarDays, Clock, ExternalLink, Radio, Video } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { safeUrl } from "../services/api";
 import type { Assignment, LiveClass } from "../types";
 import { cx, formatDate, formatDateTime, formatTime } from "../utils/format";

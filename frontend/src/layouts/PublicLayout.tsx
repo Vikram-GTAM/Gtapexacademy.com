@@ -1,6 +1,6 @@
 import { CalendarCheck, ChevronDown, LogOut, LayoutDashboard, Menu, X } from "lucide-react";
 import { Suspense, useState } from "react";
-import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { Logo } from "../components/Brand";
 import { homeFor } from "../components/ProtectedRoute";
 import { Dropdown, LinkButton, PageLoader } from "../components/ui";

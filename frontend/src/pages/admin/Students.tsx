@@ -1,6 +1,6 @@
 import { Search, Users } from "lucide-react";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Badge, EmptyState, ErrorState, Input, PageHeader, Pagination, Select, Table } from "../../components/ui";
 import { useAsync } from "../../hooks/useAsync";
 import { useDebounce } from "../../hooks/useDebounce";

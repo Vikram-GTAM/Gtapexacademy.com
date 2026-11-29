@@ -1,6 +1,6 @@
 import { BookOpen, Eye, EyeOff, Layers, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Badge, Button, Checkbox, ConfirmationModal, EmptyState, ErrorState, FileUploader, Input, Modal, PageHeader, Table, Textarea } from "../../components/ui";
 import { useToast } from "../../context/ToastContext";
 import { useAsync } from "../../hooks/useAsync";

@@ -1,6 +1,6 @@
 import { Search, SearchX, SlidersHorizontal } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
 import { CourseCard } from "../../components/CourseCard";
 import { Button, CardSkeleton, EmptyState, ErrorState, Input, Pagination, Select } from "../../components/ui";
 import { useAsync } from "../../hooks/useAsync";

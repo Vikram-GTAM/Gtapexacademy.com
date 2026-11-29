@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUp, FileText, Layers, Pencil, Plus, Trash2, Video } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
 import { Badge, Button, Card, Checkbox, ConfirmationModal, EmptyState, ErrorState, FileUploader, Input, Modal, PageHeader, PageLoader, Select, Textarea } from "../../components/ui";
 import { useToast } from "../../context/ToastContext";
 import { useAsync } from "../../hooks/useAsync";

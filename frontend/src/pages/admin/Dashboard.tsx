@@ -51,7 +51,7 @@ export default function AdminDashboard() {
                     <CartesianGrid strokeDasharray="3 3" stroke="var(--c-brand-100)" vertical={false} />
                     <XAxis dataKey="month" tick={{ fontSize: 11, fill: "var(--chart-axis)" }} />
                     <YAxis tick={{ fontSize: 11, fill: "var(--chart-axis)" }} width={44} />
-                    <Tooltip {...tip} cursor={{ fill: "rgba(0,255,91,0.08)" }} formatter={(v: number) => formatMoney(v)} />
+                    <Tooltip {...tip} cursor={{ fill: "rgba(0,255,91,0.08)" }} formatter={(v) => formatMoney(Number(v))} />
                     <Bar dataKey="amount" name="Revenue" fill="var(--chart-1)" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>

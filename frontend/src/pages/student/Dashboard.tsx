@@ -1,5 +1,5 @@
 import { Award, BookOpen, CalendarDays, ClipboardList, PlayCircle, Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { CourseThumb } from "../../components/Brand";
 import { AssignmentRow, LiveClassCard } from "../../components/Cards";
 import { Card, EmptyState, ErrorState, LinkButton, ProgressBar, Skeleton, StatCard } from "../../components/ui";

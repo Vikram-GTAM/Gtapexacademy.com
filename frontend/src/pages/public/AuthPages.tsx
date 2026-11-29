@@ -1,6 +1,6 @@
 import { CheckCircle2, Lock, Mail, User as UserIcon } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
-import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import { Logo } from "../../components/Brand";
 import { homeFor } from "../../components/ProtectedRoute";
 import { Button, Input } from "../../components/ui";

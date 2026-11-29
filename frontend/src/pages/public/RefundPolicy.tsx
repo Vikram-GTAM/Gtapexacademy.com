@@ -1,6 +1,6 @@
 import { GraduationCap, MonitorPlay, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { EMAIL, PHONE, PHONE_LINK } from "../../utils/contactInfo";
 
 function TermsCard({ icon, title, intro, terms }: { icon: ReactNode; title: string; intro: string; terms: string[] }) {

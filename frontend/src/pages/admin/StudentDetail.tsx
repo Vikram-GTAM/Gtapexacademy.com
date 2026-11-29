@@ -1,6 +1,6 @@
 import { ArrowLeft, UserCheck, UserX } from "lucide-react";
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import { Badge, Button, Card, ConfirmationModal, ErrorState, PageHeader, PageLoader, ProgressBar } from "../../components/ui";
 import { useToast } from "../../context/ToastContext";
 import { useAsync } from "../../hooks/useAsync";

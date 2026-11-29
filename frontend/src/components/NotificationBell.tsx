@@ -1,6 +1,6 @@
 import { Bell, CheckCheck, CalendarClock, Award, ClipboardCheck, CreditCard, GraduationCap, Megaphone, FileText, HelpCircle } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { notificationApi } from "../services";
 import type { Notification } from "../types";
 import { cx, timeAgo } from "../utils/format";
