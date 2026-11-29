@@ -7,7 +7,7 @@ export type Variant = "primary" | "secondary" | "outline" | "ghost" | "danger" |
 export type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-base disabled:cursor-not-allowed disabled:opacity-60 active:scale-[.98] whitespace-nowrap";
+  "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-150 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-base disabled:cursor-not-allowed disabled:opacity-60 active:scale-[.98] whitespace-nowrap";
 const variants: Record<Variant, string> = {
   primary: "neon-btn text-brand-ink font-bold hover:brightness-110 hover:shadow-[0_0_32px_rgba(0,255,91,.55)]",
   secondary: "border border-slate-300 bg-brand-50 text-brand-600 hover:bg-brand-100",

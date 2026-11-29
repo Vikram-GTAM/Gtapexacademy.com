@@ -143,7 +143,7 @@ export default function CourseDetail() {
           <div className="lg:col-span-2">
             <nav className="mb-4 text-sm text-slate-500"><Link to="/courses" className="hover:text-white">Courses</Link> / <span>{c.category}</span></nav>
             <div className="mb-3 flex flex-wrap items-center gap-2"><Badge tone="slate">{c.category}</Badge></div>
-            <h1 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl">{c.title}</h1>
+            <h1 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl sm:leading-10">{c.title}</h1>
             <p className="mt-4 max-w-2xl text-lg text-slate-500">{c.short_description}</p>
             <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
               {c.duration_months && <span className="flex items-center gap-2"><CalendarDays className="h-4 w-4" />{plural(c.duration_months, "month")}</span>}

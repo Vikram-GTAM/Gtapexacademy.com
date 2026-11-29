@@ -143,7 +143,7 @@ export default function QuizTake() {
   const low = remaining !== null && remaining <= 60;
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="sticky top-0 z-10 -mx-4 mb-4 border-b border-slate-200 bg-slate-50/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-xl sm:border">
+      <div className="sticky top-0 z-10 -mx-4 mb-4 border-b border-slate-200 bg-slate-50/95 px-4 py-3 backdrop-blur-sm sm:mx-0 sm:rounded-xl sm:border">
         <div className="flex items-center justify-between gap-3">
           <p className="truncate text-sm font-semibold text-slate-700">{quiz.title}</p>
           {remaining !== null && <span className={cx("flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-bold tabular-nums", low ? "bg-rose-100 text-rose-700" : "bg-brand-50 text-brand-700")} aria-live="off"><Clock className="h-4 w-4" />{formatClock(remaining)}</span>}

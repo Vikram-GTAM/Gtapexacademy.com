@@ -16,7 +16,7 @@ export function Dropdown({ trigger, items, align = "right", header, label }: { t
   }, [open]);
   return (
     <div className="relative" ref={ref}>
-      <button onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open} aria-label={label} className="rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">{trigger}</button>
+      <button onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open} aria-label={label} className="rounded-xl focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500">{trigger}</button>
       {open && (
         <div role="menu" className={cx("absolute z-40 mt-2 w-56 animate-pop overflow-hidden glass rounded-xl py-1 shadow-xl", align === "right" ? "right-0" : "left-0")}>
           {header && <div className="border-b border-slate-100 px-3.5 py-2.5">{header}</div>}

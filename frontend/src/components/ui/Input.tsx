@@ -2,7 +2,7 @@ import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type Selec
 import { cx } from "../../utils/format";
 
 const field =
-  "block w-full rounded-xl border bg-field px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:outline-none focus:ring-2 focus:ring-brand-500/25 disabled:bg-slate-50 disabled:text-slate-500";
+  "block w-full rounded-xl border bg-field px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:outline-hidden focus:ring-2 focus:ring-brand-500/25 disabled:bg-slate-50 disabled:text-slate-500";
 
 function Wrapper({ id, label, error, hint, children }: { id: string; label?: string; error?: string; hint?: string; children: ReactNode }) {
   return (
@@ -57,7 +57,7 @@ export function Checkbox({ label, checked, onChange, hint }: { label: string; ch
   const id = useId();
   return (
     <label htmlFor={id} className="flex cursor-pointer items-start gap-3">
-      <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-brand-500 focus:ring-brand-500" />
+      <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-0.5 h-4 w-4 rounded-sm border-slate-300 accent-brand-500 focus:ring-brand-500" />
       <span><span className="text-sm font-medium text-slate-700">{label}</span>{hint && <span className="block text-xs text-slate-500">{hint}</span>}</span>
     </label>
   );

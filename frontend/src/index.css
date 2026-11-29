@@ -1,6 +1,48 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+/* Tailwind theme. Every colour points at a --c-* token below, so the UI switches between dark and light themes by
+   changing the tokens. "inline" makes utilities use the token directly, so opacity modifiers (bg-brand-500/20) work. */
+@theme inline {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-base: var(--c-base);
+  --color-panel: var(--c-panel);
+  --color-surface: var(--c-surface);
+  --color-field: var(--c-field);
+  --color-sunken: var(--c-sunken);
+  --color-white: var(--c-white);
+  --color-neon: var(--c-neon);
+  --color-neon-bright: var(--c-neon-bright);
+  --color-neon-dark: var(--c-neon-dark);
+  --color-brand-50: var(--c-brand-50); --color-brand-100: var(--c-brand-100); --color-brand-200: var(--c-brand-200); --color-brand-300: var(--c-brand-300); --color-brand-400: var(--c-brand-400); --color-brand-500: var(--c-brand-500); --color-brand-600: var(--c-brand-600); --color-brand-700: var(--c-brand-700); --color-brand-800: var(--c-brand-800); --color-brand-900: var(--c-brand-900); --color-brand-ink: var(--c-brand-ink);
+  --color-slate-50: var(--c-slate-50); --color-slate-100: var(--c-slate-100); --color-slate-200: var(--c-slate-200); --color-slate-300: var(--c-slate-300); --color-slate-400: var(--c-slate-400); --color-slate-500: var(--c-slate-500); --color-slate-600: var(--c-slate-600); --color-slate-700: var(--c-slate-700); --color-slate-800: var(--c-slate-800); --color-slate-900: var(--c-slate-900);
+  --color-emerald-50: var(--c-emerald-50); --color-emerald-100: var(--c-emerald-100); --color-emerald-200: var(--c-emerald-200); --color-emerald-300: var(--c-emerald-300); --color-emerald-400: var(--c-emerald-400); --color-emerald-500: var(--c-emerald-500); --color-emerald-600: var(--c-emerald-600); --color-emerald-700: var(--c-emerald-700); --color-emerald-800: var(--c-emerald-800);
+  --color-amber-50: var(--c-amber-50); --color-amber-100: var(--c-amber-100); --color-amber-200: var(--c-amber-200); --color-amber-400: var(--c-amber-400); --color-amber-500: var(--c-amber-500); --color-amber-600: var(--c-amber-600); --color-amber-700: var(--c-amber-700); --color-amber-800: var(--c-amber-800);
+  --color-rose-50: var(--c-rose-50); --color-rose-100: var(--c-rose-100); --color-rose-200: var(--c-rose-200); --color-rose-300: var(--c-rose-300); --color-rose-400: var(--c-rose-400); --color-rose-500: var(--c-rose-500); --color-rose-600: var(--c-rose-600); --color-rose-700: var(--c-rose-700); --color-rose-800: var(--c-rose-800);
+  --color-sky-50: var(--c-sky-50); --color-sky-100: var(--c-sky-100); --color-sky-500: var(--c-sky-500); --color-sky-600: var(--c-sky-600); --color-sky-700: var(--c-sky-700);
+  --shadow-card: var(--c-shadow-card);
+  --shadow-glow: 0 0 0 1px rgba(0,255,91,.4), 0 8px 28px -6px rgba(0,255,91,.16);
+  --shadow-glow-sm: 0 0 12px rgba(0,255,91,.35);
+  --animate-fadeUp: fadeUp .35s ease-out both;
+  --animate-pop: pop .18s ease-out both;
+  --animate-slideIn: slideIn .25s ease-out both;
+  --animate-slideInLeft: slideInLeft .25s ease-out both;
+  --animate-pulseGlow: pulseGlow 2.4s ease-in-out infinite;
+  @keyframes fadeUp { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: none; } }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.96); } 100% { opacity: 1; transform: none; } }
+  @keyframes slideIn { 0% { transform: translateX(100%); } 100% { transform: none; } }
+  @keyframes slideInLeft { 0% { transform: translateX(-100%); } 100% { transform: none; } }
+  @keyframes pulseGlow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+}
+
+/* `light:` variant, e.g. `light:hidden`, for the few places that need different markup per theme. */
+@custom-variant light (:root[data-theme="light"] &);
+
+/* Tailwind 3 defaults that version 4 changed, kept so the site looks the same. */
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button { border-color: #e5e7eb; }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+}
 
 @layer base {
   /* Theme tokens. Dark is the default; <html data-theme="light"> switches to the light palette. */
@@ -73,7 +115,7 @@
     --card-shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -8px rgba(0,0,0,.6);
     --card-hover-border: rgba(0,255,91,.4);
     --card-hover-shadow: 0 0 0 1px rgba(0,255,91,.4), 0 24px 48px -16px rgba(0,0,0,.7);
-    --shadow-card: 0 10px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04);
+    --c-shadow-card: 0 10px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04);
     --btn-bg: #00FF5B;
     --btn-bg-hover: #3DFF83;
     --btn-glow: rgba(0,255,91,.16);
@@ -161,7 +203,7 @@
     --card-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.10);
     --card-hover-border: rgba(0,170,62,.35);
     --card-hover-shadow: 0 0 0 1px rgba(0,170,62,.35), 0 24px 48px -16px rgba(0,0,0,.16);
-    --shadow-card: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.10);
+    --c-shadow-card: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.10);
     --btn-bg: #00FF5B;
     --btn-bg-hover: #3DFF83;
     --btn-glow: transparent;

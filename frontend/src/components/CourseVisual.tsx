@@ -101,8 +101,8 @@ export function CourseVisual({ category, src, alt = "", className }: { category:
           <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet" className="absolute inset-0 h-full w-full" aria-hidden="true">{artFor(category)}</svg>
         </>
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-      <span className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-full border border-[rgba(0,255,91,.4)] bg-black/60 px-2.5 py-0.5 text-xs font-semibold text-[#00FF5B] backdrop-blur">{category}</span>
+      <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
+      <span className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-full border border-[rgba(0,255,91,.4)] bg-black/60 px-2.5 py-0.5 text-xs font-semibold text-[#00FF5B] backdrop-blur-sm">{category}</span>
     </div>
   );
 }

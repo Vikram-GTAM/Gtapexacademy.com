@@ -245,7 +245,7 @@ export function Krish() {
             <input
               ref={input} value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={1000} disabled={closed}
               aria-label="Your question" placeholder={PLACEHOLDERS[stage]} autoComplete={stage === "name" ? "name" : stage === "contact" ? "email" : "off"}
-              className="krish-input h-11 min-w-0 flex-1 rounded-full px-4 text-base text-slate-900 outline-none placeholder:text-slate-500 disabled:opacity-50 sm:text-sm"
+              className="krish-input h-11 min-w-0 flex-1 rounded-full px-4 text-base text-slate-900 outline-hidden placeholder:text-slate-500 disabled:opacity-50 sm:text-sm"
             />
             <button type="submit" aria-label="Send" disabled={!draft.trim() || typing || closed} className="neon-btn grid h-11 w-11 shrink-0 place-items-center rounded-full transition-colors disabled:opacity-40"><ArrowUp className="h-5 w-5" strokeWidth={2.25} aria-hidden="true" /></button>
           </form>

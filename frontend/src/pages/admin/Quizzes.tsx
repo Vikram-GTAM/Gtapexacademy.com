@@ -98,7 +98,7 @@ export default function AdminQuizzes() {
                     {q.options.map((o, oi) => (
                       <div key={oi} className="flex items-center gap-2">
                         <input type="radio" name={`correct-${i}`} checked={o.is_correct} onChange={() => setQ(i, (x) => ({ ...x, options: x.options.map((p, k) => ({ ...p, is_correct: k === oi })) }))} aria-label={`Mark option ${oi + 1} correct`} className="h-4 w-4 accent-brand-600" />
-                        <input value={o.text} onChange={(e) => setQ(i, (x) => ({ ...x, options: x.options.map((p, k) => (k === oi ? { ...p, text: e.target.value } : p)) }))} placeholder={`Option ${oi + 1}`} aria-label={`Option ${oi + 1} text`} className="h-10 flex-1 rounded-xl border border-slate-300 px-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+                        <input value={o.text} onChange={(e) => setQ(i, (x) => ({ ...x, options: x.options.map((p, k) => (k === oi ? { ...p, text: e.target.value } : p)) }))} placeholder={`Option ${oi + 1}`} aria-label={`Option ${oi + 1} text`} className="h-10 flex-1 rounded-xl border border-slate-300 px-3 text-sm focus:border-brand-500 focus:outline-hidden focus:ring-2 focus:ring-brand-100" />
                         <button type="button" aria-label={`Remove option ${oi + 1}`} disabled={q.options.length <= 2} onClick={() => setQ(i, (x) => { const opts = x.options.filter((_, k) => k !== oi); if (!opts.some((p) => p.is_correct)) opts[0].is_correct = true; return { ...x, options: opts }; })} className="rounded-lg p-2 text-slate-400 hover:bg-white/10 disabled:opacity-30"><X className="h-4 w-4" /></button>
                       </div>
                     ))}

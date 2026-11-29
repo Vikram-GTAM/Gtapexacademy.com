@@ -100,13 +100,13 @@ export default function Home() {
         <div className="pointer-events-none absolute -bottom-32 left-0 h-80 w-80 rounded-full bg-brand-400/10 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
           <div className="max-w-3xl animate-fadeUp">
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand-500/40 bg-brand-50 px-3.5 py-1.5 text-sm font-medium text-brand-600 backdrop-blur"><Rocket className="h-4 w-4" />The digital marketing academy for the AI era</span>
-            <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-6xl">Master Marketing with <span className="text-neon-gradient">online &amp; offline</span> classes</h1>
+            <span className="inline-flex items-center gap-2 rounded-full border border-brand-500/40 bg-brand-50 px-3.5 py-1.5 text-sm font-medium text-brand-600 backdrop-blur-sm"><Rocket className="h-4 w-4" />The digital marketing academy for the AI era</span>
+            <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-6xl sm:leading-none">Master Marketing with <span className="text-neon-gradient">online &amp; offline</span> classes</h1>
             <p className="mt-5 max-w-2xl text-lg text-slate-500">Placement assistance, online &amp; offline classes, fundamentals of marketing, live case studies, build personal entrepreneurship, certifications.</p>
             <form onSubmit={submit} className="mt-8 flex max-w-xl flex-col gap-3 sm:flex-row" role="search">
               <div className="relative flex-1">
                 <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-brand-500" />
-                <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search courses" placeholder="Try SEO, Social Media, Video Editing…" className="glass h-14 w-full rounded-2xl pl-12 pr-4 text-white placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30" />
+                <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search courses" placeholder="Try SEO, Social Media, Video Editing…" className="glass h-14 w-full rounded-2xl pl-12 pr-4 text-white placeholder:text-slate-400 focus:border-brand-500 focus:outline-hidden focus:ring-2 focus:ring-brand-500/30" />
               </div>
               <button className="neon-btn h-14 rounded-2xl px-7 font-bold text-brand-ink transition hover:brightness-110">Search</button>
             </form>

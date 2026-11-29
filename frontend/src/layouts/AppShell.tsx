@@ -40,7 +40,7 @@ export function AppShell({ items, badge, notificationsPath }: { items: NavItem[]
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-slate-200 bg-panel/90 backdrop-blur-xl lg:block"><SidebarContent items={items} badge={badge} logoTo={home} /></aside>
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setOpen(false)} />
+          <div className="absolute inset-0 bg-black/70 backdrop-blur-xs" onClick={() => setOpen(false)} />
           <div className="absolute inset-y-0 left-0 w-72 max-w-[85vw] animate-slideInLeft border-r border-slate-200 bg-panel shadow-2xl">
             <button onClick={() => setOpen(false)} aria-label="Close menu" className="absolute right-3 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-white/10"><X className="h-5 w-5" /></button>
             <SidebarContent items={items} badge={badge} logoTo={home} onNavigate={() => setOpen(false)} />

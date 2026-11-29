@@ -114,7 +114,7 @@ export default function Learn() {
         <aside className="hidden w-80 shrink-0 border-r border-slate-200 bg-panel/70 lg:block">{curriculum}</aside>
         {drawer && (
           <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Course curriculum">
-            <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setDrawer(false)} />
+            <div className="absolute inset-0 bg-black/70 backdrop-blur-xs" onClick={() => setDrawer(false)} />
             <div className="absolute inset-y-0 left-0 w-80 max-w-[90vw] animate-slideInLeft border-r border-slate-200 bg-panel shadow-2xl">
               <button onClick={() => setDrawer(false)} className="absolute right-2 top-3 rounded-lg p-1.5 text-slate-400 hover:bg-white/10" aria-label="Close curriculum"><X className="h-5 w-5" /></button>
               {curriculum}
@@ -154,7 +154,7 @@ export default function Learn() {
                     { id: "quizzes", label: "Quizzes", count: extras.data?.quizzes.length }, { id: "live", label: "Live classes", count: extras.data?.live_classes.length },
                   ]} />
                   {tab === "resources" && (current.resources?.length ? <ul className="space-y-2">{current.resources.map((r) => (
-                    <li key={r.id}><a href={assetUrl(r.file_url)} target="_blank" rel="noopener noreferrer" download className="flex items-center gap-3 rounded-xl glass p-3.5 text-sm font-medium text-slate-700 shadow-sm hover:border-brand-500/60 hover:text-brand-600"><FileText className="h-5 w-5 text-brand-500" /><span className="flex-1">{r.title}</span><Download className="h-4 w-4 text-slate-400" /></a></li>))}</ul>
+                    <li key={r.id}><a href={assetUrl(r.file_url)} target="_blank" rel="noopener noreferrer" download className="flex items-center gap-3 rounded-xl glass p-3.5 text-sm font-medium text-slate-700 shadow-xs hover:border-brand-500/60 hover:text-brand-600"><FileText className="h-5 w-5 text-brand-500" /><span className="flex-1">{r.title}</span><Download className="h-4 w-4 text-slate-400" /></a></li>))}</ul>
                     : <p className="rounded-xl border border-dashed border-slate-300 bg-white/[0.03] p-6 text-center text-sm text-slate-500">No downloadable resources for this lesson.</p>)}
                   {tab === "assignments" && (extras.error ? <ErrorState message={extras.error} onRetry={extras.reload} /> : extras.data?.assignments.length ? <div className="space-y-3">{extras.data.assignments.map((a) => <AssignmentRow key={a.id} a={a} />)}</div> : <p className="rounded-xl border border-dashed border-slate-300 bg-white/[0.03] p-6 text-center text-sm text-slate-500">No assignments in this course.</p>)}
                   {tab === "quizzes" && (extras.data?.quizzes.length ? <div className="space-y-3">{extras.data.quizzes.map((q) => (

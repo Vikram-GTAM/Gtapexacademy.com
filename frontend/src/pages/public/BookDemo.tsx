@@ -52,7 +52,7 @@ export default function BookDemo() {
       <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-20">
         <div className="animate-fadeUp">
           <span className="inline-flex items-center gap-2 rounded-full border border-brand-500/40 bg-brand-50 px-3.5 py-1.5 text-sm font-medium text-brand-600"><CalendarCheck className="h-4 w-4" />Free demo class</span>
-          <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">Book your <span className="text-neon-gradient">free demo</span></h1>
+          <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl sm:leading-none">Book your <span className="text-neon-gradient">free demo</span></h1>
           <p className="mt-4 max-w-md text-lg text-slate-500">See how our academy works before you enrol. Tell us a little about yourself and we'll call you to schedule a session.</p>
           <ul className="mt-8 space-y-4">
             {perks.map((p) => <li key={p.text} className="flex items-start gap-3 text-slate-600"><span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">{p.icon}</span><span className="pt-1.5">{p.text}</span></li>)}

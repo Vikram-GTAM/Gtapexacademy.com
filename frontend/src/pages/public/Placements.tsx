@@ -26,7 +26,7 @@ export default function Placements() {
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
           <div className="max-w-3xl animate-fadeUp">
             <span className="inline-flex items-center gap-2 rounded-full border border-brand-500/40 bg-brand-50 px-3.5 py-1.5 text-sm font-medium text-brand-600"><Briefcase className="h-4 w-4" />Placement support</span>
-            <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">From certificate to <span className="text-neon-gradient">your first marketing job</span></h1>
+            <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl sm:leading-none">From certificate to <span className="text-neon-gradient">your first marketing job</span></h1>
             <p className="mt-5 max-w-2xl text-lg text-slate-500">Learning is only half the journey. Our placement team helps you present your skills, prepare for interviews and connect with employers.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <LinkButton to="/book-demo" size="lg">Book Free Demo<ArrowRight className="h-4 w-4" /></LinkButton>

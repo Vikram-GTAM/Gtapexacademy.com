@@ -60,7 +60,7 @@ export default function Contact() {
         <div className="relative mx-auto max-w-7xl px-4 pb-6 pt-14 sm:px-6 sm:pt-20 lg:px-8">
           <div className="max-w-3xl animate-fadeUp">
             <span className="inline-flex items-center gap-2 rounded-full border border-brand-500/40 bg-brand-50 px-3.5 py-1.5 text-sm font-medium text-brand-600"><MessageCircle className="h-4 w-4" />Contact us</span>
-            <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">Let's <span className="text-neon-gradient">talk</span></h1>
+            <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl sm:leading-none">Let's <span className="text-neon-gradient">talk</span></h1>
             <p className="mt-4 max-w-2xl text-lg text-slate-500">Questions about a course, fees, batches or placements? Send us a message, call, or drop by our office — we usually reply within one working day.</p>
           </div>
         </div>

@@ -23,7 +23,7 @@ export default function About() {
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
           <div className="max-w-3xl animate-fadeUp">
             <span className="inline-flex items-center gap-2 rounded-full border border-brand-500/40 bg-brand-50 px-3.5 py-1.5 text-sm font-medium text-brand-600"><Users className="h-4 w-4" />About GTapex Academy</span>
-            <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">We teach digital marketing the way it is <span className="text-neon-gradient">actually practised</span></h1>
+            <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl sm:leading-none">We teach digital marketing the way it is <span className="text-neon-gradient">actually practised</span></h1>
             <p className="mt-5 max-w-2xl text-lg text-slate-500">GTapex Academy is the training arm of GTapex Marketing, a digital marketing and growth agency. Our courses are designed by people who run campaigns for a living, so you learn the skills agencies and brands are hiring for.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <LinkButton to="/courses" size="lg">Explore courses<ArrowRight className="h-4 w-4" /></LinkButton>

@@ -26,9 +26,9 @@ export function CourseThumb({ title, src, className, category }: { title: string
   return (
     <div className={cx("relative flex items-end overflow-hidden p-4", className)} style={{ background: `linear-gradient(135deg, ${a}, ${b})` }} aria-hidden="true">
       <div className="absolute inset-0 grid-bg opacity-60" /><div className="absolute -right-6 -top-6 h-28 w-28 rounded-full bg-[rgba(0,255,91,.25)] blur-xl" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
       <TrendingUp className="absolute right-4 top-4 h-8 w-8 text-[rgba(0,255,91,.8)]" />
-      {category && <span className="relative rounded-full border border-[rgba(0,255,91,.4)] bg-black/50 px-2.5 py-0.5 text-xs font-semibold text-[#00FF5B] backdrop-blur">{category}</span>}
+      {category && <span className="relative rounded-full border border-[rgba(0,255,91,.4)] bg-black/50 px-2.5 py-0.5 text-xs font-semibold text-[#00FF5B] backdrop-blur-sm">{category}</span>}
     </div>
   );
 }

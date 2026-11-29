@@ -21,8 +21,8 @@ export function Modal({ open, onClose, title, children, footer, size = "md" }: M
   if (!open) return null;
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={title}>
-      <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={onClose} />
-      <div ref={panel} tabIndex={-1} className={cx("relative flex max-h-[92vh] w-full animate-pop flex-col glass rounded-t-2xl shadow-2xl outline-none sm:rounded-2xl", widths[size])}>
+      <div className="absolute inset-0 bg-black/75 backdrop-blur-xs" onClick={onClose} />
+      <div ref={panel} tabIndex={-1} className={cx("relative flex max-h-[92vh] w-full animate-pop flex-col glass rounded-t-2xl shadow-2xl outline-hidden sm:rounded-2xl", widths[size])}>
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
           <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
           <button onClick={onClose} aria-label="Close" className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-slate-600"><X className="h-5 w-5" /></button>

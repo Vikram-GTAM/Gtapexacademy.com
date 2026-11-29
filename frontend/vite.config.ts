@@ -1,3 +1,4 @@
+import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { appendFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -41,7 +42,7 @@ function seoFiles(env: Record<string, string>): Plugin {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "VITE_");
   return {
-    plugins: [react(), seoFiles(env)],
+    plugins: [react(), tailwindcss(), seoFiles(env)],
     server: { port: 5173 },
     build: {
       rollupOptions: {

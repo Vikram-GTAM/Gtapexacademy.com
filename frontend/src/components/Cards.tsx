@@ -26,7 +26,7 @@ export function LiveClassCard({ lc, compact }: { lc: LiveClass; compact?: boolea
       {lc.status !== "completed" && (
         <div className="mt-4">
           {joinable ? (
-            <a href={safeUrl(lc.meeting_url)} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-neon px-4 text-sm font-semibold text-brand-ink shadow-sm hover:bg-neon-dark">
+            <a href={safeUrl(lc.meeting_url)} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-neon px-4 text-sm font-semibold text-brand-ink shadow-xs hover:bg-neon-dark">
               <ExternalLink className="h-4 w-4" />Join Live Class
             </a>
           ) : (
