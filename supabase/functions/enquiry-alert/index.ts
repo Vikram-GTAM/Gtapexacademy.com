@@ -8,7 +8,7 @@
 //   WHATSAPP_ALERT_TO         who receives them, digits with country code; separate several with commas
 // Optional: WHATSAPP_TEMPLATE (default new_enquiry), WHATSAPP_TEMPLATE_LANGUAGE (default en),
 //           WHATSAPP_API_VERSION (default v23.0), ALERT_HOURLY_LIMIT (default 30).
-import { createClient } from "npm:@supabase/supabase-js@2.45.4";
+import { createClient } from "npm:@supabase/supabase-js@2.119.2";
 
 const env = (name: string, fallback = "") => Deno.env.get(name) ?? fallback;
 const KRISH_SUBJECT = "Krish chat: ";

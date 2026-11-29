@@ -7,7 +7,7 @@
 //
 // Secrets (set with `supabase secrets set`): RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET.
 // SUPABASE_URL, SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase automatically.
-import { createClient } from "npm:@supabase/supabase-js@2.45.4";
+import { createClient } from "npm:@supabase/supabase-js@2.119.2";
 import { createOrder, verifyPaymentSignature } from "../_shared/razorpay.ts";
 
 const KEY_ID = Deno.env.get("RAZORPAY_KEY_ID") ?? "";

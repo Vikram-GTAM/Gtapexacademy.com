@@ -3,7 +3,7 @@
 //
 // In the Razorpay dashboard add a webhook to https://<project>.supabase.co/functions/v1/razorpay-webhook
 // for the events payment.captured and order.paid, with a secret, and store that secret as RAZORPAY_WEBHOOK_SECRET.
-import { createClient } from "npm:@supabase/supabase-js@2.45.4";
+import { createClient } from "npm:@supabase/supabase-js@2.119.2";
 import { verifyWebhookSignature } from "../_shared/razorpay.ts";
 
 const WEBHOOK_SECRET = Deno.env.get("RAZORPAY_WEBHOOK_SECRET") ?? "";
