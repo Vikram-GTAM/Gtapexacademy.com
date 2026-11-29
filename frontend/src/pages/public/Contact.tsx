@@ -5,15 +5,15 @@ import { Button, Input, LinkButton, Textarea } from "../../components/ui";
 import { useToast } from "../../context/ToastContext";
 import { contactApi } from "../../services";
 import { getErrorMessage } from "../../services/api";
-import { ADDRESS, EMAIL, HOURS, MAP_LINK, PHONE, PHONE_LINK, WHATSAPP_LINK } from "../../utils/contactInfo";
+import { ADDRESS, EMAIL, HOURS, INSTAGRAM, LINKEDIN, MAP_LINK, PHONE, PHONE_LINK, WHATSAPP_LINK, X_URL, YOUTUBE } from "../../utils/contactInfo";
 
 const MAP_EMBED = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS)}&z=15&output=embed`;
 
 const socials = [
-  { href: "https://www.instagram.com/gt_apexmarketing/", label: "Instagram", icon: <InstagramIcon className="h-5 w-5" /> },
-  { href: "https://www.linkedin.com/company/gt-marketing-garage/", label: "LinkedIn", icon: <LinkedinIcon className="h-5 w-5" /> },
-  { href: "https://www.youtube.com/@gtapexmarketing", label: "YouTube", icon: <YoutubeIcon className="h-5 w-5" /> },
-  { href: "https://x.com/gtapexmarketing", label: "X", icon: <XIcon className="h-5 w-5" /> },
+  { href: INSTAGRAM, label: "Instagram", icon: <InstagramIcon className="h-5 w-5" /> },
+  { href: LINKEDIN, label: "LinkedIn", icon: <LinkedinIcon className="h-5 w-5" /> },
+  { href: YOUTUBE, label: "YouTube", icon: <YoutubeIcon className="h-5 w-5" /> },
+  { href: X_URL, label: "X", icon: <XIcon className="h-5 w-5" /> },
 ];
 
 function InfoCard({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {

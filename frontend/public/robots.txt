@@ -1,3 +1,9 @@
+# GTapex Academy. The build adds the Sitemap line below this file when VITE_SITE_URL is set.
+#
+# Search engines and AI assistants (Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot,
+# Claude-User and others) may read every public page. A plain-language guide for AI assistants is at /llms.txt.
+# Sign-in pages, the student area and the admin area are private and have nothing to index.
+
 User-agent: *
 Allow: /
 Disallow: /app
@@ -6,3 +12,13 @@ Disallow: /login
 Disallow: /register
 Disallow: /forgot-password
 Disallow: /reset-password
+
+# To keep the public pages out of AI model training while staying visible in AI search answers, remove the # from
+# the lines below. Search crawlers such as Googlebot and OAI-SearchBot are not affected.
+# User-agent: GPTBot
+# User-agent: ClaudeBot
+# User-agent: Google-Extended
+# User-agent: Applebot-Extended
+# User-agent: CCBot
+# User-agent: meta-externalagent
+# Disallow: /

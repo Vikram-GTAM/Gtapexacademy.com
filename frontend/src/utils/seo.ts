@@ -1,49 +1,30 @@
-// Page titles, descriptions, sharing tags and structured data. Set from one place, with no extra library.
+// Keeps the page title, search and sharing tags and structured data in step with the page. The tags themselves are
+// defined in seo/site.ts, which the build also uses to write them into each public page's HTML.
 import { useEffect } from "react";
 import type { CourseCard } from "../types";
-import { ADDRESS, EMAIL, INSTAGRAM, PHONE_LINK } from "./contactInfo";
+import { courseMeta as courseMetaFor, headTags, type PageMeta } from "../seo/site";
 
-export const SITE_NAME = "GTapex Academy";
+export { SITE_NAME, type PageMeta } from "../seo/site";
+
 const SITE_URL = ((import.meta.env.VITE_SITE_URL as string | undefined) ?? "").replace(/\/$/, "");
-const siteUrl = () => SITE_URL || window.location.origin;
+export const siteUrl = () => SITE_URL || window.location.origin;
 
-export interface PageMeta {
-  title: string;
-  description?: string;
-  /** Pages that shouldn't appear in search results: logins, dashboards, not-found. */
-  noindex?: boolean;
-  jsonLd?: object;
-  image?: string | null;
-}
-
-function setTag(selector: string, create: () => HTMLElement, attr: string, value: string | null) {
-  let el = document.head.querySelector<HTMLElement>(selector);
-  if (value === null) { el?.remove(); return; }
-  if (!el) { el = create(); document.head.appendChild(el); }
-  el.setAttribute(attr, value);
-}
-const named = (name: string, value: string | null) => setTag(`meta[name="${name}"]`, () => Object.assign(document.createElement("meta"), { name }), "content", value);
-const property = (prop: string, value: string | null) => setTag(`meta[property="${prop}"]`, () => { const m = document.createElement("meta"); m.setAttribute("property", prop); return m; }, "content", value);
-
-const absolute = (path: string) => (/^https?:\/\//.test(path) ? path : siteUrl() + path);
-
-export function setPageMeta({ title, description, noindex = false, jsonLd, image }: PageMeta) {
-  const url = siteUrl() + window.location.pathname;
-  document.title = title;
-  if (description) { named("description", description); property("og:description", description); }
-  named("robots", noindex ? "noindex" : null);
-  setTag('link[rel="canonical"]', () => Object.assign(document.createElement("link"), { rel: "canonical" }), "href", noindex ? null : url);
-  property("og:title", title);
-  property("og:url", url);
-  property("og:image", absolute(image || "/og-image.png"));
-
-  document.getElementById("page-jsonld")?.remove();
-  if (jsonLd) {
+export function setPageMeta(meta: PageMeta) {
+  document.title = meta.title;
+  // Tags written by the build or a previous page carry data-seo; replace them all.
+  document.head.querySelectorAll("[data-seo]").forEach((el) => el.remove());
+  const anchor = document.head.querySelector("title");
+  const add = (el: HTMLElement) => { el.setAttribute("data-seo", ""); document.head.insertBefore(el, anchor?.nextSibling ?? null); };
+  for (const { tag, attrs } of headTags(meta, siteUrl(), window.location.pathname).reverse()) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    add(el);
+  }
+  if (meta.jsonLd) {
     const script = document.createElement("script");
-    script.id = "page-jsonld";
     script.type = "application/ld+json";
-    script.textContent = JSON.stringify(jsonLd);
-    document.head.appendChild(script);
+    script.textContent = JSON.stringify(meta.jsonLd);
+    add(script);
   }
 }
 
@@ -53,40 +34,4 @@ export function usePageMeta(meta: PageMeta | null) {
   useEffect(() => { if (meta) setPageMeta(meta); }, [key]);
 }
 
-const provider = () => ({ "@type": "EducationalOrganization", name: SITE_NAME, url: siteUrl() });
-
-export const organizationJsonLd = () => ({
-  "@context": "https://schema.org",
-  ...provider(),
-  logo: absolute("/og-image.png"),
-  email: EMAIL,
-  telephone: PHONE_LINK,
-  address: { "@type": "PostalAddress", streetAddress: ADDRESS, addressLocality: "Hyderabad", addressRegion: "Telangana", postalCode: "500081", addressCountry: "IN" },
-  sameAs: [INSTAGRAM],
-});
-
-export function courseMeta(c: CourseCard): PageMeta {
-  const offer = (price: number, category: string) => ({ "@type": "Offer", price, priceCurrency: "INR", category, url: siteUrl() + window.location.pathname, availability: "https://schema.org/InStock" });
-  const offers = [
-    ...(c.offline_only ? [] : [offer(c.price, "Online")]),
-    ...(c.offline_price != null ? [offer(c.offline_price, "Offline")] : []),
-  ];
-  return {
-    title: `${c.title} | ${SITE_NAME}`,
-    description: c.short_description,
-    image: c.thumbnail_url,
-    jsonLd: {
-      "@context": "https://schema.org",
-      "@type": "Course",
-      name: c.title,
-      description: c.short_description,
-      provider: provider(),
-      ...(c.thumbnail_url ? { image: absolute(c.thumbnail_url) } : {}),
-      offers,
-      hasCourseInstance: [
-        ...(c.offline_only ? [] : [{ "@type": "CourseInstance", courseMode: "online" }]),
-        ...(c.offline_price != null ? [{ "@type": "CourseInstance", courseMode: "onsite", location: { "@type": "Place", name: SITE_NAME, address: ADDRESS } }] : []),
-      ],
-    },
-  };
-}
+export const courseMeta = (c: CourseCard) => courseMetaFor(c, siteUrl());

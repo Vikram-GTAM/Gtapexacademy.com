@@ -6,7 +6,23 @@ RewriteBase /
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Send every page address to index.html so refreshing /courses or /app/... works.
+# /courses and courses/ (the folder of course pages) share a name: don't let Apache add a slash to /courses.
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
+
+# One address per page: /about/ and /about.html both go to /about.
+RewriteRule ^(.+)/$ /$1 [L,R=301]
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?]
+RewriteCond %{REQUEST_URI} !^/index\.html$
+RewriteRule ^ /%1 [L,R=301]
+
+# Public pages and courses have their own HTML file with the right title and sharing preview (made by the build):
+# /about serves about.html, /courses/<id> serves courses/<id>.html.
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+# Everything else goes to index.html, so refreshing /app/... or a brand new course page works.
 RewriteRule ^index\.html$ - [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
@@ -24,11 +40,16 @@ RewriteRule . /index.html [L]
   <FilesMatch "\.(png|jpe?g|svg|webp|ico)$">
     Header set Cache-Control "public, max-age=86400"
   </FilesMatch>
-  <FilesMatch "(index\.html|robots\.txt|sitemap\.xml)$">
+  <FilesMatch "\.(html|txt|xml|webmanifest)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
 
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddCharset utf-8 .txt .xml .webmanifest
+</IfModule>
+
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json image/svg+xml application/xml
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json application/manifest+json image/svg+xml application/xml
 </IfModule>
