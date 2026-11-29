@@ -1,13 +1,13 @@
-// The site's legal pages: privacy, terms, cookies, delivery, disclaimer and grievance redressal.
-// Contact details come from utils/contactInfo so every page stays in step with the Contact page.
+// The site's legal pages: privacy, terms, refunds, delivery, cookies, disclaimer and grievance redressal.
+// Contact details come from utils/contactInfo so every page stays in step with the Contact page. Change
+// LEGAL_UPDATED in utils/legalPages whenever a page here changes.
 // shortcut: written for an Indian ed-tech business in plain English, not reviewed by a lawyer; have one check it before relying on it.
+import { GraduationCap, MonitorPlay, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { ADDRESS, EMAIL, HOURS, PHONE, PHONE_LINK } from "../../utils/contactInfo";
-import { LEGAL_PAGES } from "../../utils/legalPages";
+import { ADDRESS, EMAIL, GRIEVANCE_OFFICER, GSTIN, HOURS, LEGAL_NAME, PHONE, PHONE_LINK } from "../../utils/contactInfo";
+import { LEGAL_PAGES, LEGAL_UPDATED_LABEL } from "../../utils/legalPages";
 import { openCookieSettings } from "../../utils/cookieConsent";
-
-const UPDATED = "28 November 2026";
 
 const Mail = () => <a href={`mailto:${EMAIL}`} className="break-all font-medium text-brand-600 hover:underline">{EMAIL}</a>;
 const Phone = () => <a href={`tel:${PHONE_LINK}`} className="font-medium text-brand-600 hover:underline">{PHONE}</a>;
@@ -24,7 +24,7 @@ function LegalPage({ title, intro, children }: { title: string; intro: string; c
         <header className="mb-10">
           <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">{title}</h1>
           <p className="mt-4 text-lg text-slate-500">{intro}</p>
-          <p className="mt-2 text-sm text-slate-500">Last updated: {UPDATED}</p>
+          <p className="mt-2 text-sm text-slate-500">Last updated: {LEGAL_UPDATED_LABEL}</p>
         </header>
         {children}
         <LegalLinks />
@@ -33,15 +33,17 @@ function LegalPage({ title, intro, children }: { title: string; intro: string; c
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ title, icon, children }: { title: string; icon?: ReactNode; children: ReactNode }) {
   return (
     <section className="glass rounded-2xl p-6 sm:p-8">
-      <h2 className="text-xl font-bold text-slate-900">{title}</h2>
+      <h2 className="flex items-center gap-3 text-xl font-bold text-slate-900">
+        {icon && <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-600">{icon}</span>}
+        {title}
+      </h2>
       <div className="mt-4 space-y-3 leading-relaxed text-slate-600 [&_li]:pl-1 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">{children}</div>
     </section>
   );
 }
-
 
 function LegalLinks() {
   return (
@@ -53,7 +55,12 @@ function LegalLinks() {
 }
 
 const ContactBlock = () => (
-  <p>Email <Mail />, call <Phone /> ({HOURS}), or write to GTapex Academy, {ADDRESS}.</p>
+  <p>Email <Mail />, call <Phone /> ({HOURS}), or write to GTapex Academy ({LEGAL_NAME}), {ADDRESS}.</p>
+);
+
+/** Who runs the website, as the e-commerce rules ask every page to make clear. */
+const Operator = () => (
+  <p>GTapex Academy is the training arm of <strong>{LEGAL_NAME}</strong>, {ADDRESS}{GSTIN ? <>, GSTIN {GSTIN}</> : null}.</p>
 );
 
 // ---------------------------------------------------------------- Privacy
@@ -61,7 +68,8 @@ export function PrivacyPolicy() {
   return (
     <LegalPage title="Privacy policy" intro="What personal information GTapex Academy collects, why, who it is shared with, and the choices you have.">
       <Section title="Who we are">
-        <p>GTapex Academy ("we", "us") runs this website and teaches the courses on it, from {ADDRESS}. We decide how your personal data is used, so under India's Digital Personal Data Protection Act, 2023 we are the "data fiduciary" for it.</p>
+        <p>GTapex Academy ("we", "us") runs this website and teaches the courses on it. We are the training arm of {LEGAL_NAME}, {ADDRESS}. We decide how your personal data is used, so under India's Digital Personal Data Protection Act, 2023 (the "DPDP Act") and the Digital Personal Data Protection Rules, 2025 we are the "data fiduciary" for it.</p>
+        <p>Questions about your data go to our <To to="/grievance-redressal">Grievance Officer</To> at <Mail />.</p>
       </Section>
       <Section title="What we collect">
         <ul>
@@ -69,6 +77,7 @@ export function PrivacyPolicy() {
           <li><strong>Your learning:</strong> the courses you join, which lessons you finish, your quiz answers and scores, the work and files you submit for assignments, the marks and feedback you receive, and your certificates.</li>
           <li><strong>Your payments:</strong> which course you bought, the amount, online or classroom, and the order and payment reference numbers. You type your card, UPI or bank details into Razorpay's payment window, so they go to Razorpay and never reach us.</li>
           <li><strong>Your enquiries:</strong> what you send through the contact form, the demo booking form or our chat assistant Krish, such as your name, email, phone number, the course you are interested in and your message.</li>
+          <li><strong>Your choices on this device:</strong> whether you accepted cookies and, if you did, light or dark mode. These stay in your browser; see the <To to="/cookie-policy">cookie policy</To>.</li>
           <li><strong>Technical data:</strong> the companies that host the website keep standard logs (such as IP address, browser and the pages requested) to keep it secure and working. We do not use analytics, advertising or tracking tools.</li>
         </ul>
       </Section>
@@ -88,8 +97,9 @@ export function PrivacyPolicy() {
           <li><strong>Supabase:</strong> our database, sign-in, file storage and account emails.</li>
           <li><strong>Vercel:</strong> hosting of the website.</li>
           <li><strong>Razorpay:</strong> payments. Their own privacy policy covers the payment details you give them.</li>
+          <li><strong>Meta (WhatsApp):</strong> when you send an enquiry through Krish, your name, phone number or email, the course you asked about and your message reach our team as a WhatsApp message, so we can reply quickly.</li>
           <li><strong>YouTube and Vimeo:</strong> some lesson videos play from these services, which see your IP address when you watch.</li>
-          <li><strong>Google Fonts:</strong> supplies the website's font, and sees your IP address when the page loads.</li>
+          <li><strong>Google:</strong> Google Fonts supplies the website's font, and the map on our Contact page comes from Google Maps. Google sees your IP address when they load.</li>
           <li><strong>Zoom, Google Meet or Microsoft Teams:</strong> when you join a live class through them.</li>
         </ul>
         <p>Some of these providers may store or process data on servers outside India. We also share data when the law requires it, for example with tax authorities or in response to a lawful request from the police or a court.</p>
@@ -99,10 +109,11 @@ export function PrivacyPolicy() {
           <li>Your account and learning records: while your account is open. If you ask us to delete your account, we delete them within 30 days.</li>
           <li>Payment records: for as long as Indian tax and accounting law requires, generally up to 8 years, even if your account is deleted.</li>
           <li>Enquiries: up to 2 years after our last conversation, unless you ask us to delete them sooner.</li>
+          <li>Security logs of sign-ins and of access to personal data: one year, as the DPDP Rules, 2025 require, so misuse can be found and investigated.</li>
         </ul>
       </Section>
       <Section title="How we protect it">
-        <p>The website only works over encrypted connections (HTTPS). Passwords are stored hashed. The database only lets each student see their own data, and only our administrators can see student records. No system is perfectly secure, but if a breach affecting your data happens we will tell you and the authorities as the law requires.</p>
+        <p>The website only works over encrypted connections (HTTPS). Passwords are stored hashed. The database only lets each student see their own data, and only our administrators can see student records. Our staff and service providers may use your data only for the purposes above. No system is perfectly secure, but if a breach affecting your data happens we will tell you without delay, in plain language: what happened, what it may mean for you and what you can do. We also report it to the Data Protection Board of India as the law requires.</p>
       </Section>
       <Section title="Your rights">
         <ul>
@@ -113,10 +124,10 @@ export function PrivacyPolicy() {
           <li>Nominate someone to exercise these rights for you if you die or become unable to.</li>
           <li>Complain to our <To to="/grievance-redressal">Grievance Officer</To>, and if you are not satisfied, to the Data Protection Board of India.</li>
         </ul>
-        <p>To use any of these rights, email <Mail /> from the address on your account. We reply within 30 days.</p>
+        <p>To use any of these rights, email <Mail /> from the address on your account. We may ask you to confirm who you are first. We reply within 30 days.</p>
       </Section>
       <Section title="Children">
-        <p>Our courses are for people aged 18 and over. If you are under 18, a parent or guardian must agree to your registration and to how we use your data, and should contact us before you sign up. We do not knowingly track children or show them targeted advertising.</p>
+        <p>Our courses are for people aged 18 and over. Under the DPDP Act anyone under 18 is a child, so if you are under 18 a parent or guardian must give consent for your registration and for how we use your data. They should contact us before you sign up; we will ask them to confirm their identity and that they are an adult before we create your account. We do not track children's behaviour or show them targeted advertising.</p>
       </Section>
       <Section title="Cookies">
         <p>We only store what the website needs to work, such as keeping you signed in. See our <To to="/cookie-policy">cookie policy</To>.</p>
@@ -136,6 +147,10 @@ export function Terms() {
       <Section title="Agreeing to these terms">
         <p>By creating an account, buying a course or using this website you agree to these terms, our <To to="/privacy-policy">privacy policy</To> and our <To to="/refund-policy">refund terms</To>. If you do not agree, please do not use the website.</p>
         <p>You must be 18 or over, or have a parent or guardian's permission and agree to these terms with them.</p>
+        <p>These terms are an electronic record under the Information Technology Act, 2000 and do not need a signature.</p>
+      </Section>
+      <Section title="Who we are">
+        <Operator />
       </Section>
       <Section title="Your account">
         <ul>
@@ -157,6 +172,7 @@ export function Terms() {
         <ul>
           <li>Prices are shown in Indian rupees on each course page, and are the amount you pay at checkout.</li>
           <li>Payments are handled by Razorpay. Your access starts once Razorpay confirms the payment.</li>
+          <li>If money leaves your account but the payment fails, your bank or Razorpay normally returns it automatically within the time the Reserve Bank of India sets. If it has not come back after 7 working days, contact us with the payment reference.</li>
           <li>Refunds follow our <To to="/refund-policy">refund terms</To>, and access to a refunded course ends when the refund is made.</li>
         </ul>
       </Section>
@@ -191,6 +207,44 @@ export function Terms() {
       <Section title="Changes and contact">
         <p>We may update these terms. The version on this page applies from the date at the top; if a change matters to courses you have already bought, we will tell you.</p>
         <ContactBlock />
+      </Section>
+    </LegalPage>
+  );
+}
+
+// ---------------------------------------------------------------- Refunds
+export function RefundPolicy() {
+  return (
+    <LegalPage title="Refund terms" intro="When you can get your money back, and how to ask for it.">
+      <Section title="Online courses" icon={<MonitorPlay className="h-6 w-6" />}>
+        <p>You can get a full refund if both of these are true:</p>
+        <ul>
+          <li>You ask within 7 days of paying.</li>
+          <li>You have completed less than 25% of the course's lessons.</li>
+        </ul>
+      </Section>
+      <Section title="Offline courses and programmes" icon={<GraduationCap className="h-6 w-6" />}>
+        <p>These terms cover all classroom courses, including the 100% Placement Programme and the Entrepreneurship Programme. Your refund depends on when you ask:</p>
+        <ul>
+          <li>Before your first class: full refund.</li>
+          <li>Within 7 days of your first class: 50% of the fee you paid.</li>
+          <li>After that: no refund.</li>
+          <li>100% Placement Programme: not being placed in a job is not a reason for a refund.</li>
+        </ul>
+      </Section>
+      <Section title="Always refunded in full" icon={<ShieldCheck className="h-6 w-6" />}>
+        <p>You get all your money back, at any time, if:</p>
+        <ul>
+          <li>You were charged twice for the same course.</li>
+          <li>You paid but never received access to the course.</li>
+          <li>GTapex Academy cancels your course before it starts.</li>
+        </ul>
+      </Section>
+      <Section title="How to ask for a refund">
+        <p>Email <Mail /> or call <Phone /> with your name, your course and your payment reference.</p>
+        <p>We reply within 3 working days. Once approved, the refund goes back to your original payment method within 7 to 10 working days; your bank may take a few more days to show it. Access to the course ends when the refund is made.</p>
+        <p>A payment that failed but still left your account is not a refund: your bank or Razorpay normally returns it automatically. See our <To to="/terms">terms & conditions</To>.</p>
+        <p>Not happy with a refund decision? See <To to="/grievance-redressal">grievance redressal</To>.</p>
       </Section>
     </LegalPage>
   );
@@ -251,6 +305,7 @@ export function CookiePolicy() {
           <li><strong>Razorpay</strong> sets its own cookies in the payment window, to process your payment and prevent fraud. See <Out href="https://razorpay.com/privacy/">Razorpay's privacy policy</Out>.</li>
           <li><strong>YouTube and Vimeo</strong> may set cookies when you play a lesson video hosted with them. We use YouTube's privacy-enhanced mode, which avoids cookies until you press play.</li>
           <li><strong>Google Fonts</strong> supplies the website's font. It does not set cookies, but Google sees your IP address when the font loads.</li>
+          <li><strong>Google Maps</strong> shows our office on the Contact page and may set Google's own cookies there. See <Out href="https://policies.google.com/privacy">Google's privacy policy</Out>, or use <strong>Open in Maps</strong> instead.</li>
         </ul>
       </Section>
       <Section title="Your choices">
@@ -283,6 +338,9 @@ export function Disclaimer() {
       <Section title="Certificates">
         <p>GTapex Academy certificates show that you completed one of our courses. They are not university degrees or government-recognised qualifications.</p>
       </Section>
+      <Section title="Krish, our chat assistant">
+        <p>Krish answers common questions automatically, using the course information on this website. Its answers are a quick guide only: the course pages, fees at checkout and these policies are what count, and our team can confirm anything you are unsure about.</p>
+      </Section>
       <Section title="Questions">
         <p>Read our <To to="/terms">terms & conditions</To> for the full agreement, or get in touch.</p>
         <ContactBlock />
@@ -296,11 +354,12 @@ export function Grievance() {
   return (
     <LegalPage title="Grievance redressal" intro="How to raise a complaint about a course, a payment, your account or your personal data, and how quickly we respond.">
       <Section title="Grievance Officer">
-        <p>Complaints are handled by our Grievance Officer:</p>
+        <p>Complaints, including questions about your personal data, are handled by our Grievance Officer:</p>
         <ul>
+          {GRIEVANCE_OFFICER.name && <li>Name: {GRIEVANCE_OFFICER.name}, {GRIEVANCE_OFFICER.designation}</li>}
           <li>Email: <Mail /></li>
           <li>Phone: <Phone /> ({HOURS})</li>
-          <li>Address: GTapex Academy, {ADDRESS}</li>
+          <li>Address: GTapex Academy ({LEGAL_NAME}), {ADDRESS}</li>
         </ul>
       </Section>
       <Section title="How to complain">
@@ -313,7 +372,7 @@ export function Grievance() {
       </Section>
       <Section title="What happens next">
         <ul>
-          <li>We acknowledge your complaint within 48 hours.</li>
+          <li>We acknowledge your complaint within 48 hours and give you a complaint reference number, so you can follow its progress.</li>
           <li>We resolve it within one month of receiving it, and tell you what we decided and why.</li>
           <li>Requests about your personal data are answered within 30 days.</li>
         </ul>

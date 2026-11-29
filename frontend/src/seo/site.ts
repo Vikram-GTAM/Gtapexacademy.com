@@ -2,9 +2,9 @@
 // Plain data and functions with no browser code, so both the app (utils/seo.ts) and the build (vite.config.ts) use
 // it. The build writes each public page's HTML with these tags already in it, because WhatsApp, LinkedIn, Facebook
 // and X read a shared link's preview without running JavaScript.
-import type { CourseCard } from "../types";
-import { ADDRESS, EMAIL, PHONE_LINK, SOCIAL_LINKS, X_HANDLE } from "../utils/contactInfo";
-import { LEGAL_UPDATED } from "../utils/legalPages";
+import type { CourseCard } from "../types/index.ts";
+import { ADDRESS, EMAIL, PHONE_LINK, SOCIAL_LINKS, X_HANDLE } from "../utils/contactInfo.ts";
+import { LEGAL_UPDATED } from "../utils/legalPages.ts";
 
 export const SITE_NAME = "GTapex Academy";
 export const DEFAULT_IMAGE = { path: "/og-image.png", width: 1200, height: 630, type: "image/png", alt: "GTapex Academy logo on a dark background" };

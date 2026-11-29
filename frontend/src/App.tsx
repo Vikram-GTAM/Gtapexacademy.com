@@ -24,7 +24,7 @@ const Contact = l(() => import("./pages/public/Contact"));
 const Courses = l(() => import("./pages/public/Courses"));
 const NotFound = l(() => import("./pages/public/NotFound"));
 const Placements = l(() => import("./pages/public/Placements"));
-const RefundPolicy = l(() => import("./pages/public/RefundPolicy"));
+const RefundPolicy = lazy(() => import("./pages/public/Legal").then((m) => ({ default: m.RefundPolicy })));
 const PrivacyPolicy = lazy(() => import("./pages/public/Legal").then((m) => ({ default: m.PrivacyPolicy })));
 const Terms = lazy(() => import("./pages/public/Legal").then((m) => ({ default: m.Terms })));
 const DeliveryPolicy = lazy(() => import("./pages/public/Legal").then((m) => ({ default: m.DeliveryPolicy })));

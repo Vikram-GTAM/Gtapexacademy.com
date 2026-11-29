@@ -3,9 +3,9 @@ import react from "@vitejs/plugin-react";
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { defineConfig, loadEnv, type Plugin } from "vite";
-import { courseMeta, courseSummary, headTags, homeJsonLd, PUBLIC_PAGES, SITE_NAME, type PageMeta } from "./src/seo/site";
-import type { CourseCard } from "./src/types";
-import { ADDRESS, EMAIL, HOURS, PHONE } from "./src/utils/contactInfo";
+import { courseMeta, courseSummary, headTags, homeJsonLd, PUBLIC_PAGES, SITE_NAME, type PageMeta } from "./src/seo/site.ts";
+import type { CourseCard } from "./src/types/index.ts";
+import { ADDRESS, EMAIL, HOURS, PHONE } from "./src/utils/contactInfo.ts";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const SEO_BLOCK = /<!-- seo:start[\s\S]*?<!-- seo:end -->/;
